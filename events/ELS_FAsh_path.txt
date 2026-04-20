@@ -1,0 +1,847 @@
+add_namespace = els
+# =====================================================
+#        ПРЕДЛОЖЕНИЕ СОЮЗА МЕКСИКЕ
+# =====================================================
+
+country_event = {
+    id = els.50
+    title = "Сальвадор предлагает Латиноамериканский Союз"
+    desc = "Фашистский режим в Сальвадоре предлагает создать новый блок в Центральной Америке."
+    picture = GFX_report_event_generic_diplomacy
+
+    is_triggered_only = yes
+
+    option = {
+        name = "Принять предложение"
+        ai_chance = { factor = 60 }
+
+        ELS = {
+            if = {
+                limit = { NOT = { is_in_faction = yes } }
+                create_faction = "Latin_Axis"
+            }
+            add_to_faction = MEX
+        }
+    }
+
+    option = {
+        name = "Мы не заинтересованы"
+        ai_chance = { factor = 40 }
+
+        ELS = {
+            add_stability = 0.05
+        }
+    }
+}
+
+add_namespace = els
+
+# =====================================================
+#        КОНТАКТ С ГЕРМАНИЕЙ (GER получает запрос)
+# =====================================================
+
+country_event = {
+	id = els.200
+	title = "Сальвадор ищет поддержку"
+	desc = "Фашистское правительство Сальвадора выражает желание сблизиться с нами."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = "Поддержать их"
+		ai_chance = { factor = 70 }
+
+		# Германия и Сальвадор улучшают отношения
+		add_opinion_modifier = { target = ELS modifier = ELS_axis_contact_positive }
+		ELS = { add_opinion_modifier = { target = GER modifier = ELS_axis_contact_positive } }
+
+		# Если у Германии есть фракция (обычно Ось), приглашаем/добавляем ELS
+		if = {
+			limit = {
+				is_in_faction = yes
+				ELS = { exists = yes NOT = { is_in_faction = yes } }
+			}
+			ELS = { add_to_faction = GER }
+		}
+
+		# Сообщение ELS об успехе (опционально)
+		ELS = { country_event = { id = els.201 days = 1 } }
+	}
+
+	option = {
+		name = "Игнорировать"
+		ai_chance = { factor = 30 }
+
+		# ELS получает инфу об отказе + ухудшение отношений
+		ELS = {
+			add_opinion_modifier = { target = GER modifier = ELS_axis_contact_refused }
+			country_event = { id = els.202 days = 1 }
+		}
+	}
+}
+
+# =====================================================
+#        ELS: Германия согласилась (информативный)
+# =====================================================
+
+country_event = {
+	id = els.201
+	title = "Берлин отвечает"
+	desc = "Германия согласилась поддержать наше сближение. Наши позиции в Европе укрепляются."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = { name = "Отлично." }
+}
+
+# =====================================================
+#        ELS: Германия отказала (информативный)
+# =====================================================
+
+country_event = {
+	id = els.202
+	title = "Берлин молчит"
+	desc = "Германия не проявила интереса. Наши дипломаты возвращаются ни с чем."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = { name = "Запомним." }
+}
+
+add_namespace = els
+
+# =========================
+# HON
+# =========================
+country_event = {
+	id = els.510
+	title = els.central_ultimatum.t
+	desc = els.central_ultimatum.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.central_ultimatum.a
+		ai_chance = {
+			base = 15
+
+			
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			modifier = { factor = 1.40 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.25 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 0.75 num_divisions > 14 }
+			modifier = { factor = 0.60 num_divisions > 20 }
+
+			modifier = { factor = 1.25 has_manpower < 80000 }
+			modifier = { factor = 1.15 has_manpower < 50000 }
+
+			modifier = { factor = 1.35 has_war = yes }
+		}
+
+			# ✅ аннексия + передача войск
+			ELS = { annex_country = { target = HON transfer_troops = yes } }
+
+			# ✅ отдельный ответ ELS: кто согласился
+			ELS = { country_event = { id = els.520 days = 1 } }
+	}
+
+	option = {
+		name = els.central_ultimatum.b
+		ai_chance = {
+			base = 85
+
+			# зеркалим ключевые факторы (не идеально математически, но логично)
+			modifier = { factor = 0.60 ELS = { has_opinion > 75 } }
+			modifier = { factor = 0.75 ELS = { has_opinion > 50 } }
+			modifier = { factor = 1.20 ELS = { has_opinion < 0 } }
+			modifier = { factor = 1.60 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 0.85 has_government = fascism }
+			modifier = { factor = 0.95 has_government = neutrality }
+			modifier = { factor = 1.15 has_government = democratic }
+			modifier = { factor = 1.25 has_government = communism }
+
+			modifier = { factor = 0.80 ELS = { num_divisions > 18 } }
+			modifier = { factor = 0.90 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 1.20 num_divisions > 14 }
+			modifier = { factor = 1.35 num_divisions > 20 }
+
+			modifier = { factor = 0.85 has_manpower < 80000 }
+			modifier = { factor = 0.90 has_manpower < 50000 }
+
+			modifier = { factor = 0.80 has_war = yes }
+		}
+
+		ELS = {
+			create_wargoal = { type = annex_everything target = HON }
+			country_event = { id = els.521 days = 1 }
+		}
+	}
+}
+
+# =========================
+# GUA
+# =========================
+country_event = {
+	id = els.511
+	title = els.central_ultimatum.t
+	desc = els.central_ultimatum.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.central_ultimatum.a
+		ai_chance = {
+			base = 15
+
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			modifier = { factor = 1.40 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.25 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 0.75 num_divisions > 14 }
+			modifier = { factor = 0.60 num_divisions > 20 }
+
+			modifier = { factor = 1.25 has_manpower < 80000 }
+			modifier = { factor = 1.15 has_manpower < 50000 }
+
+			modifier = { factor = 1.35 has_war = yes }
+		}
+
+		ELS = { annex_country = { target = GUA transfer_troops = yes } }
+		ELS = { country_event = { id = els.520 days = 1 } }
+	}
+
+	option = {
+		name = els.central_ultimatum.b
+		ai_chance = {
+			base = 85
+
+			# зеркалим ключевые факторы (не идеально математически, но логично)
+
+			modifier = { factor = 0.60 ELS = { has_opinion > 75 } }
+			modifier = { factor = 0.75 ELS = { has_opinion > 50 } }
+			modifier = { factor = 1.20 ELS = { has_opinion < 0 } }
+			modifier = { factor = 1.60 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 0.85 has_government = fascism }
+			modifier = { factor = 0.95 has_government = neutrality }
+			modifier = { factor = 1.15 has_government = democratic }
+			modifier = { factor = 1.25 has_government = communism }
+
+			modifier = { factor = 0.80 ELS = { num_divisions > 18 } }
+			modifier = { factor = 0.90 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 1.20 num_divisions > 14 }
+			modifier = { factor = 1.35 num_divisions > 20 }
+
+			modifier = { factor = 0.85 has_manpower < 80000 }
+			modifier = { factor = 0.90 has_manpower < 50000 }
+
+			modifier = { factor = 0.80 has_war = yes }
+		}
+
+		ELS = {
+			create_wargoal = { type = annex_everything target = GUA }
+			country_event = { id = els.521 days = 1 }
+		}
+	}
+}
+
+# =========================
+# NIC
+# =========================
+country_event = {
+	id = els.512
+	title = els.central_ultimatum.t
+	desc = els.central_ultimatum.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.central_ultimatum.a
+		ai_chance = {
+			base = 15
+
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			modifier = { factor = 1.40 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.25 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 0.75 num_divisions > 14 }
+			modifier = { factor = 0.60 num_divisions > 20 }
+
+			modifier = { factor = 1.25 has_manpower < 80000 }
+			modifier = { factor = 1.15 has_manpower < 50000 }
+
+			modifier = { factor = 1.35 has_war = yes }
+		}
+
+		ELS = { annex_country = { target = NIC transfer_troops = yes } }
+		ELS = { country_event = { id = els.520 days = 1 } }
+	}
+
+	option = {
+		name = els.central_ultimatum.b
+		ai_chance = {
+			base = 85
+
+			# зеркалим ключевые факторы (не идеально математически, но логично)
+
+			modifier = { factor = 0.60 ELS = { has_opinion > 75 } }
+			modifier = { factor = 0.75 ELS = { has_opinion > 50 } }
+			modifier = { factor = 1.20 ELS = { has_opinion < 0 } }
+			modifier = { factor = 1.60 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 0.85 has_government = fascism }
+			modifier = { factor = 0.95 has_government = neutrality }
+			modifier = { factor = 1.15 has_government = democratic }
+			modifier = { factor = 1.25 has_government = communism }
+
+			modifier = { factor = 0.80 ELS = { num_divisions > 18 } }
+			modifier = { factor = 0.90 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 1.20 num_divisions > 14 }
+			modifier = { factor = 1.35 num_divisions > 20 }
+
+			modifier = { factor = 0.85 has_manpower < 80000 }
+			modifier = { factor = 0.90 has_manpower < 50000 }
+
+			modifier = { factor = 0.80 has_war = yes }
+		}
+
+		ELS = {
+			create_wargoal = { type = annex_everything target = NIC }
+			country_event = { id = els.521 days = 1 }
+		}
+	}
+}
+
+# =========================
+# COS
+# =========================
+country_event = {
+	id = els.513
+	title = els.central_ultimatum.t
+	desc = els.central_ultimatum.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.central_ultimatum.a
+		ai_chance = {
+			base = 15
+
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			modifier = { factor = 1.40 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.25 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 0.75 num_divisions > 14 }
+			modifier = { factor = 0.60 num_divisions > 20 }
+
+			modifier = { factor = 1.25 has_manpower < 80000 }
+			modifier = { factor = 1.15 has_manpower < 50000 }
+
+			modifier = { factor = 1.35 has_war = yes }
+		}
+
+		ELS = { annex_country = { target = COS transfer_troops = yes } }
+		ELS = { country_event = { id = els.520 days = 1 } }
+	}
+
+	option = {
+		name = els.central_ultimatum.b
+		ai_chance = {
+			base = 85
+
+			# зеркалим ключевые факторы (не идеально математически, но логично)
+
+			modifier = { factor = 0.60 ELS = { has_opinion > 75 } }
+			modifier = { factor = 0.75 ELS = { has_opinion > 50 } }
+			modifier = { factor = 1.20 ELS = { has_opinion < 0 } }
+			modifier = { factor = 1.60 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 0.85 has_government = fascism }
+			modifier = { factor = 0.95 has_government = neutrality }
+			modifier = { factor = 1.15 has_government = democratic }
+			modifier = { factor = 1.25 has_government = communism }
+
+			modifier = { factor = 0.80 ELS = { num_divisions > 18 } }
+			modifier = { factor = 0.90 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 1.20 num_divisions > 14 }
+			modifier = { factor = 1.35 num_divisions > 20 }
+
+			modifier = { factor = 0.85 has_manpower < 80000 }
+			modifier = { factor = 0.90 has_manpower < 50000 }
+
+			modifier = { factor = 0.80 has_war = yes }
+		}
+
+		ELS = {
+			create_wargoal = { type = annex_everything target = COS }
+			country_event = { id = els.521 days = 1 }
+		}
+	}
+}
+
+# =========================
+# PAN
+# =========================
+country_event = {
+	id = els.514
+	title = els.central_ultimatum.t
+	desc = els.central_ultimatum.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.central_ultimatum.a
+		ai_chance = {
+			base = 15
+
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			modifier = { factor = 1.40 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.25 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 0.75 num_divisions > 14 }
+			modifier = { factor = 0.60 num_divisions > 20 }
+
+			modifier = { factor = 1.25 has_manpower < 80000 }
+			modifier = { factor = 1.15 has_manpower < 50000 }
+
+			modifier = { factor = 1.35 has_war = yes }
+		}
+
+		ELS = { annex_country = { target = PAN transfer_troops = yes } }
+		ELS = { country_event = { id = els.520 days = 1 } }
+	}
+
+	option = {
+		name = els.central_ultimatum.b
+		ai_chance = {
+			base = 85
+
+			# зеркалим ключевые факторы (не идеально математически, но логично)
+
+			modifier = { factor = 0.60 ELS = { has_opinion > 75 } }
+			modifier = { factor = 0.75 ELS = { has_opinion > 50 } }
+			modifier = { factor = 1.20 ELS = { has_opinion < 0 } }
+			modifier = { factor = 1.60 ELS = { has_opinion < -50 } }
+
+			modifier = { factor = 0.85 has_government = fascism }
+			modifier = { factor = 0.95 has_government = neutrality }
+			modifier = { factor = 1.15 has_government = democratic }
+			modifier = { factor = 1.25 has_government = communism }
+
+			modifier = { factor = 0.80 ELS = { num_divisions > 18 } }
+			modifier = { factor = 0.90 ELS = { num_divisions > 12 } }
+
+			modifier = { factor = 1.20 num_divisions > 14 }
+			modifier = { factor = 1.35 num_divisions > 20 }
+
+			modifier = { factor = 0.85 has_manpower < 80000 }
+			modifier = { factor = 0.90 has_manpower < 50000 }
+
+			modifier = { factor = 0.80 has_war = yes }
+		}
+
+		ELS = {
+			create_wargoal = { type = annex_everything target = PAN }
+			country_event = { id = els.521 days = 1 }
+		}
+	}
+}
+
+# =====================================================
+# ELS: кто-то согласился (FROM = страна, которая нажала "Да")
+# =====================================================
+country_event = {
+	id = els.520
+	title = "Согласие на объединение"
+	desc  = "[FROM.GetNameDef] принял(а) наши условия и вошёл(шла) в состав государства."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+	option = { name = "Отлично." }
+}
+
+# =====================================================
+# ELS: кто-то отказал (FROM = страна, которая нажала "Нет")
+# =====================================================
+country_event = {
+	id = els.521
+	title = "Отказ от объединения"
+	desc  = "[FROM.GetNameDef] отверг(ла) наш ультиматум. У нас появился повод к войне."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+	option = { name = "Тогда силой." }
+}
+add_namespace = els_fash
+
+# =========================================================
+# ТРЕБОВАНИЕ К ВЕЛИКОБРИТАНИИ: ОТДАТЬ 313 ЗА КОМПЕНСАЦИЮ
+# =========================================================
+country_event = {
+	id = els_fash.100
+	title = els_fash.100.t
+	desc = els_fash.100.d
+	picture = GFX_report_event_british_speech
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.100.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				is_in_faction_with = ELS
+			}
+			modifier = {
+				factor = 1.5
+				ELS = { has_army_size > 25 }
+			}
+			modifier = {
+				factor = 0.4
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.2
+				has_government = democratic
+			}
+		}
+		news_event = { id = els_news.2 hours = 6 }
+
+		313 = { transfer_state_to = ELS }
+
+		add_timed_idea = {
+			idea = ELS_received_industrial_compensation
+			days = 720
+		}
+
+		ELS = {
+			add_timed_idea = {
+				idea = ELS_compensation_payment_burden
+				days = 720
+			}
+			add_stability = -0.02
+			country_event = { id = els_fash.101 days = 1 }
+		}
+	}
+
+	option = {
+		name = els_fash.100.b
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				has_government = democratic
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.5
+				ELS = { has_army_size > 35 }
+			}
+		}
+		news_event = { id = els_news.3 hours = 6 }
+
+		ELS = {
+			set_country_flag = ELS_ENG_refused_313
+			add_war_support = 0.10
+			add_political_power = -100
+			add_state_claim = 313
+			add_timed_idea = {
+				idea = ELS_british_humiliation
+				days = 540
+			}
+			country_event = { id = els_fash.102 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = els_fash.101
+	title = els_fash.101.t
+	desc = els_fash.101.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.101.a
+	}
+}
+
+country_event = {
+	id = els_fash.102
+	title = els_fash.102.t
+	desc = els_fash.102.d
+	picture = GFX_report_event_border_conflict
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.102.a
+	}
+}
+
+# =========================================================
+# ТРЕБОВАНИЕ К МЕКСИКЕ: ОТДАТЬ 474 ЗА КОМПЕНСАЦИЮ
+# =========================================================
+country_event = {
+	id = els_fash.200
+	title = els_fash.200.t
+	desc = els_fash.200.d
+	picture = GFX_report_event_generic_diplomatic
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.200.a
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				is_in_faction_with = ELS
+			}
+			modifier = {
+				factor = 1.5
+				ELS = { has_army_size > 25 }
+			}
+			modifier = {
+				factor = 0.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.6
+				has_government = fascism
+			}
+		}
+		news_event = { id = els_news.5 hours = 6 }
+
+		474 = { transfer_state_to = ELS }
+
+		add_timed_idea = {
+			idea = ELS_received_industrial_compensation
+			days = 720
+		}
+
+		ELS = {
+			add_timed_idea = {
+				idea = ELS_compensation_payment_burden
+				days = 720
+			}
+			add_stability = -0.02
+			country_event = { id = els_fash.201 days = 1 }
+		}
+	}
+
+	option = {
+		name = els_fash.200.b
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.5
+				ELS = { has_army_size > 35 }
+			}
+		}
+		news_event = { id = els_news.6 hours = 6 }
+
+		ELS = {
+			set_country_flag = ELS_MEX_refused_474
+			add_war_support = 0.10
+			add_political_power = -100
+			add_state_claim = 474
+			add_timed_idea = {
+				idea = ELS_mexican_insult
+				days = 540
+			}
+			country_event = { id = els_fash.202 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = els_fash.201
+	title = els_fash.201.t
+	desc = els_fash.201.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.201.a
+	}
+}
+
+country_event = {
+	id = els_fash.202
+	title = els_fash.202.t
+	desc = els_fash.202.d
+	picture = GFX_report_event_border_conflict
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.202.a
+	}
+}
+country_event = {
+	id = els_fash.300
+	title = els_fash.300.t
+	desc = els_fash.300.d
+	picture = GFX_report_event_generic_diplomatic
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.300.a
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				is_in_faction_with = ELS
+			}
+			modifier = {
+				factor = 1.5
+				ELS = { has_army_size > 25 }
+			}
+			modifier = {
+				factor = 0.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.7
+				has_government = fascism
+			}
+		}
+
+		486 = { transfer_state_to = ELS }
+		306 = { transfer_state_to = ELS }
+		493 = { transfer_state_to = ELS }
+
+
+		ELS = {
+			add_timed_idea = {
+				idea = ELS_colombian_settlement_cost
+				days = 720
+			}
+			add_stability = -0.02
+			country_event = { id = els_fash.301 days = 1 }
+		}
+
+		news_event = { id = els_news.8 hours = 6 }
+	}
+
+	option = {
+		name = els_fash.300.b
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.5
+				ELS = { has_army_size > 35 }
+			}
+		}
+
+		ELS = {
+			set_country_flag = ELS_COL_refused_state
+			add_war_support = 0.10
+			add_political_power = -100
+			add_state_claim = 486
+			add_state_claim = 306
+			add_state_claim = 493
+			add_timed_idea = {
+				idea = ELS_received_industrial_compensation
+				days = 720
+			}	
+			add_timed_idea = {
+				idea = ELS_colombian_defiance
+				days = 540
+			}
+			country_event = { id = els_fash.302 days = 1 }
+		}
+
+		news_event = { id = els_news.9 hours = 6 }
+	}
+}
+
+country_event = {
+	id = els_fash.301
+	title = els_fash.301.t
+	desc = els_fash.301.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.301.a
+	}
+}
+
+country_event = {
+	id = els_fash.302
+	title = els_fash.302.t
+	desc = els_fash.302.d
+	picture = GFX_report_event_border_conflict
+	is_triggered_only = yes
+
+	option = {
+		name = els_fash.302.a
+	}
+}

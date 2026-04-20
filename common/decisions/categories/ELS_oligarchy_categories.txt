@@ -1,0 +1,31 @@
+ELS_coffee_compromise_category = {
+
+	icon = GFX_decision_category_generic_economy
+
+	allowed = {
+		original_tag = ELS
+	}
+
+	visible = {
+		has_completed_focus = ELS_tax_compromise
+	}
+
+	priority = 10
+	visible_when_empty = yes
+}
+
+ELS_anti_oligarch_category = {
+
+	icon = GFX_decision_category_generic_crisis
+
+	allowed = {
+		original_tag = ELS
+	}
+
+	visible = {
+		has_completed_focus = ELS_currency_controls
+	}
+
+	priority = 10
+	visible_when_empty = yes
+}

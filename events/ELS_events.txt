@@ -1,0 +1,79 @@
+﻿add_namespace = els
+
+# Приглашение в альянс
+country_event = {
+	id = els.1
+	title = "ELS_alliance_title"
+	desc = "ELS_alliance_desc"
+	picture = GFX_report_event_diplomatic_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = "ELS_alliance_yes"
+		ai_chance = { base = 75 }
+		ELS = { add_to_faction = ROOT }
+	}
+	option = {
+		name = "ELS_alliance_no"
+		ai_chance = { base = 25 }
+	}
+}
+
+# Приход Шамана
+country_event = {
+	id = els.2
+	title = "ELS_shaman_title"
+	desc = "ELS_shaman_desc"
+	picture = GFX_report_event_witch_hunt
+
+	is_triggered_only = yes
+
+	option = {
+		name = "ELS_shaman_op"
+		recruit_character = ELS_shaman_hero
+		promote_character = ELS_shaman_hero
+		ai_chance = { base = 25 }
+	}
+}
+add_namespace = els
+
+
+
+country_event = {
+	id = els.221
+	title = "Сальвадор просится в Коминтерн"
+	desc = "Коммунистическое правительство Сальвадора просит принять его в наш блок."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = "Принять Сальвадор"
+		ai_chance = { factor = 75 }
+
+		# Если СССР лидер своей фракции — сам добавит.
+		# Если нет — добавит лидер фракции (то есть реальный лидер Коминтерна).
+		if = {
+			limit = { is_in_faction = yes }
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = ELS
+			}
+			else = {
+				faction_leader = { add_to_faction = ELS }
+			}
+		}
+
+		ELS = {
+			add_political_power = 100
+			add_stability = 0.03
+			add_war_support = 0.03
+		}
+	}
+
+	option = {
+		name = "Отказать"
+		ai_chance = { factor = 25 }
+		ELS = { add_political_power = 25 }
+	}
+}

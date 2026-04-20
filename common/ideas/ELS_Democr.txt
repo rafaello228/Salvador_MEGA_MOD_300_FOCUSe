@@ -1,0 +1,248 @@
+ideas = {
+	country = {
+
+	ELS_republic_in_transition_1 = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_democratic_reformer
+		modifier = {
+			stability_factor = 0.03
+			political_power_gain = 0.03
+		}
+	}
+
+	ELS_republic_in_transition_2 = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_political_reform
+		modifier = {
+			stability_factor = 0.06
+			drift_defence_factor = 0.10
+		}
+	}
+
+	ELS_womens_suffrage_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_democratic_elections
+		modifier = {
+			political_power_factor = 0.05
+			recruitable_population_factor = 0.02
+		}
+	}
+
+	ELS_radio_libertad_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_propaganda
+		modifier = {
+			democratic_drift = 0.10
+			stability_factor = 0.02
+		}
+	}
+
+	ELS_civic_republic_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_democratic_minister
+		modifier = {
+			consumer_goods_factor = -0.02
+			stability_factor = 0.03
+		}
+	}
+
+	ELS_regional_university_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_scientific_exchange
+		modifier = {
+			research_speed_factor = 0.05
+		}
+	}
+
+	ELS_republican_guardrails_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_political_reform
+		modifier = {
+			drift_defence_factor = 0.15
+			stability_factor = 0.03
+		}
+	}
+
+	ELS_revenue_transparency_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_trade_interests
+		modifier = {
+			consumer_goods_factor = -0.01
+			stability_factor = 0.02
+		}
+	}
+
+	ELS_regulated_export_houses = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_trade_interests
+		modifier = {
+			consumer_goods_factor = -0.03
+			stability_factor = 0.03
+		}
+	}
+
+	ELS_export_credit_board = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_construct_civ_factory
+		modifier = {
+			construction_speed_factor = 0.05
+			industrial_capacity_factory = 0.03
+		}
+	}
+
+	ELS_democratic_market_order_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_production
+		modifier = {
+			consumer_goods_factor = -0.02
+			production_factory_efficiency_gain_factor = 0.05
+		}
+	}
+
+	ELS_joint_market_protocols_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_trade
+		modifier = {
+			trade_opinion_factor = 0.20
+		}
+	}
+
+	ELS_radio_free_central_america_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_propaganda
+		modifier = {
+			democratic_drift = 0.15
+		}
+	}
+
+	ELS_arbitration_court_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_diplomacy
+		modifier = {
+			justify_war_goal_time = -0.10
+			stability_factor = 0.03
+		}
+	}
+
+	ELS_development_bank_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_construct_civ_factory
+		modifier = {
+			construction_speed_factor = 0.05
+			trade_opinion_factor = 0.15
+		}
+	}
+
+	ELS_dependent_trade_network_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_trade
+		modifier = {
+			import_cost = -0.05
+			production_speed_infrastructure_factor = 0.05
+		}
+	}
+
+	ELS_unified_defense_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_alliance
+		modifier = {
+			army_org = 5
+			planning_speed = 0.05
+		}
+	}
+
+	ELS_expeditionary_command_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_major_alliance
+		modifier = {
+			max_command_power = 25
+		}
+	}
+
+	ELS_democratic_hegemony_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_national_unity
+		modifier = {
+			stability_factor = 0.06
+			war_support_factor = 0.04
+		}
+	}
+
+	ELS_panamerican_observer_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_improve_relations
+		modifier = {
+			drift_defence_factor = 0.10
+		}
+	}
+
+	ELS_showcase_republic_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_national_unity
+		modifier = {
+			stability_factor = 0.06
+			industrial_capacity_factory = 0.05
+		}
+	}
+
+	ELS_scientists_without_borders_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_scientific_exchange
+		modifier = {
+			research_speed_factor = 0.04
+		}
+	}
+
+	ELS_university_of_the_hemisphere_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_scientific_exchange
+		modifier = {
+			research_speed_factor = 0.05
+		}
+	}
+
+	ELS_republic_of_open_doors_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_diplomacy
+		modifier = {
+			recruitable_population_factor = 0.02
+			stability_factor = 0.04
+		}
+	}
+
+	ELS_bastion_of_democracy_spirit = {
+		allowed = { always = yes }
+		removal_cost = -1
+		picture = generic_major_alliance
+		modifier = {
+			stability_factor = 0.10
+			research_speed_factor = 0.05
+			war_support_factor = 0.05
+		}
+	}
+	}
+}

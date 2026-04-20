@@ -1,0 +1,186 @@
+
+# =========================================================
+# ГЛАВНЫЙ РАНДОМАЙЗЕР
+# Раз в ~180 дней выбирает 1 случайный ивент
+# =========================================================
+
+country_event = {
+	id = els_rng.1
+	title = els_rng.1.t
+	desc = els_rng.1.d
+	hidden = yes
+	fire_only_once = no
+
+	trigger = {
+		tag = ELS
+		has_country_flag = ELS_unlock_oligarch_rng
+		NOT = { has_country_flag = els_rng_master_cd }
+	}
+
+	mean_time_to_happen = {
+		days = 180
+	}
+
+	immediate = {
+		add_timed_country_flag = { flag = els_rng_master_cd days = 180 }
+
+		random_list = {
+			20 = { country_event = { id = els_rng.20 } }
+			20 = { country_event = { id = els_rng.21 } }
+			15 = { country_event = { id = els_rng.22 } }
+			15 = { country_event = { id = els_rng.23 } }
+			10 = { country_event = { id = els_rng.24 } }
+			10 = { country_event = { id = els_rng.25 } }
+			10 = { country_event = { id = els_rng.26 } }
+		}
+	}
+
+	option = { name = OK }
+}
+
+# =========================================================
+# САМИ ИВЕНТЫ
+# =========================================================
+
+country_event = {
+	id = els_rng.20
+	title = els_rng.20.t
+	desc = els_rng.20.d
+	picture = GFX_report_event_generic_trade
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.20.a
+		add_political_power = -35
+		add_timed_idea = {
+			idea = ELS_temporary_export_push
+			days = 120
+		}
+	}
+
+	option = {
+		name = els_rng.20.b
+		add_political_power = 25
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = els_rng.21
+	title = els_rng.21.t
+	desc = els_rng.21.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.21.a
+		add_political_power = -45
+		314 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+	}
+
+	option = {
+		name = els_rng.21.b
+		add_political_power = 30
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_rng.22
+	title = els_rng.22.t
+	desc = els_rng.22.d
+	picture = GFX_report_event_generic_political
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.22.a
+		add_political_power = -25
+		add_stability = 0.01
+	}
+
+	option = {
+		name = els_rng.22.b
+		add_political_power = 35
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_rng.23
+	title = els_rng.23.t
+	desc = els_rng.23.d
+	picture = GFX_report_event_generic_trade
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.23.a
+		add_political_power = -40
+		add_stability = 0.02
+	}
+
+	option = {
+		name = els_rng.23.b
+		add_political_power = 25
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_rng.24
+	title = els_rng.24.t
+	desc = els_rng.24.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.24.a
+		add_political_power = -20
+		add_stability = 0.01
+	}
+
+	option = {
+		name = els_rng.24.b
+		add_political_power = 20
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = els_rng.25
+	title = els_rng.25.t
+	desc = els_rng.25.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.25.a
+		add_political_power = -45
+		314 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+	}
+
+	option = {
+		name = els_rng.25.b
+		add_political_power = 25
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = els_rng.26
+	title = els_rng.26.t
+	desc = els_rng.26.d
+	picture = GFX_report_event_generic_political
+	is_triggered_only = yes
+
+	option = {
+		name = els_rng.26.a
+		add_political_power = -50
+		add_stability = 0.01
+	}
+
+	option = {
+		name = els_rng.26.b
+		add_political_power = 30
+		add_stability = -0.03
+	}
+}

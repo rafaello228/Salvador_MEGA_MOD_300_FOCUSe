@@ -1,0 +1,14 @@
+add_namespace = els_manpower
+
+country_event = {
+	id = els_manpower.1
+	title = els_manpower.1.t
+	desc = els_manpower.1.d
+	picture = GFX_report_event_generic_mobilization
+	is_triggered_only = yes
+
+	option = {
+		name = els_manpower.1.a
+		add_manpower = 1000
+	}
+}

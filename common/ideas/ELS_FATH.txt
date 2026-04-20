@@ -1,0 +1,66 @@
+ideas = {
+	country = {
+
+		ELS_compensation_payment_burden = {
+			picture = generic_economic_reforms
+			allowed = { always = yes }
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+				construction_speed_factor = -0.05
+			}
+		}
+
+		ELS_received_industrial_compensation = {
+			picture = generic_production
+			allowed = { always = yes }
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.03
+				production_factory_max_efficiency_factor = 0.05
+				construction_speed_factor = 0.05
+			}
+		}
+
+		ELS_british_humiliation = {
+			picture = generic_propaganda
+			allowed = { always = yes }
+			modifier = {
+				justify_war_goal_time = -0.30
+				war_support_factor = 0.08
+				stability_factor = -0.03
+			}
+		}
+
+		ELS_mexican_insult = {
+			picture = generic_propaganda
+			allowed = { always = yes }
+			modifier = {
+				justify_war_goal_time = -0.30
+				war_support_factor = 0.08
+				stability_factor = -0.02
+				army_org_factor = 0.03
+			}
+		}
+		ELS_colombian_settlement_cost = {
+			picture = generic_economic_reforms
+			allowed = { always = yes }
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+				construction_speed_factor = -0.05
+			}
+		}
+
+		ELS_colombian_defiance = {
+			picture = generic_propaganda
+			allowed = { always = yes }
+			modifier = {
+				justify_war_goal_time = -0.30
+				war_support_factor = 0.08
+				stability_factor = -0.02
+				army_org_factor = 0.03
+			}
+		}
+	}
+}

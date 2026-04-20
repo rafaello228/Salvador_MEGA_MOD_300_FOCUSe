@@ -1,0 +1,28 @@
+ELS_manpower_category = {
+
+	ELS_daily_manpower = {
+		icon = generic_manpower
+
+		visible = {
+			has_country_flag = ELS_mass_mobilization
+			has_war = yes
+		}
+
+		available = {
+			has_country_flag = ELS_mass_mobilization
+			has_war = yes
+		}
+
+		days_remove = 1
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			country_event = { id = els_manpower.1 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

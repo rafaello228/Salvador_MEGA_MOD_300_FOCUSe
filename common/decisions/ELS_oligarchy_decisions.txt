@@ -1,0 +1,198 @@
+########################################
+### ДРУЖБА С ОЛИГАРХИЕЙ
+########################################
+ELS_coffee_compromise_category = {
+	ELS_compromise_export_quota_pact = {
+		icon = GFX_decision_generic_trade
+		category = ELS_coffee_compromise_category
+		cost = 60
+
+		visible = { has_completed_focus = ELS_tax_compromise }
+
+		available = {
+			has_completed_focus = ELS_tax_compromise
+			NOT = { has_country_flag = ELS_compromise_export_cd }
+		}
+
+		complete_effect = {
+			add_political_power = 40
+			add_stability = 0.01
+			add_timed_idea = { idea = ELS_temporary_export_push days = 180 }
+			set_country_flag = ELS_compromise_export_cd
+			add_timed_country_flag = { flag = ELS_compromise_export_cd days = 180 }
+		}
+	}
+
+	ELS_compromise_financial_guarantees = {
+		icon = GFX_decision_generic_political_reform
+		category = ELS_coffee_compromise_category
+		cost = 75
+
+		visible = { has_completed_focus = ELS_tax_compromise }
+
+		available = {
+			has_completed_focus = ELS_tax_compromise
+			has_stability < 0.60
+		}
+
+		complete_effect = {
+			add_stability = 0.03
+			add_political_power = -40
+		}
+	}
+
+	ELS_compromise_joint_industrial_board = {
+		icon = GFX_decision_generic_industry
+		category = ELS_coffee_compromise_category
+		cost = 70
+
+		visible = { has_completed_focus = ELS_tax_compromise }
+
+		available = {
+			has_completed_focus = ELS_tax_compromise
+		}
+
+		complete_effect = {
+			314 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_political_power = -20
+		}
+	}
+
+	ELS_compromise_credit_expansion = {
+		icon = GFX_decision_generic_industry
+		category = ELS_coffee_compromise_category
+		cost = 80
+
+		visible = { has_completed_focus = ELS_tax_compromise }
+
+		available = {
+			has_completed_focus = ELS_tax_compromise
+			NOT = { has_country_flag = ELS_credit_cycle_cd }
+		}
+
+		complete_effect = {
+			random_list = {
+				70 = { add_stability = 0.02 }
+				30 = { add_stability = -0.04 add_political_power = -50 }
+			}
+			set_country_flag = ELS_credit_cycle_cd
+			add_timed_country_flag = { flag = ELS_credit_cycle_cd days = 240 }
+		}
+	}
+
+	ELS_compromise_infrastructure_push = {
+		icon = GFX_decision_generic_infrastructure
+		category = ELS_coffee_compromise_category
+		cost = 65
+
+		visible = { has_completed_focus = ELS_tax_compromise }
+
+		available = {
+			has_completed_focus = ELS_tax_compromise
+			314 = { infrastructure < 6 }
+		}
+
+		complete_effect = {
+			314 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_stability = -0.01
+		}
+	}
+}
+	########################################
+	### ВРАЖДА С ОЛИГАРХИЕЙ
+	########################################
+ELS_anti_oligarch_category = {
+	ELS_boynya_freeze_assets = {
+		icon = GFX_decision_generic_political_reform
+		category = ELS_anti_oligarch_category
+		cost = 70
+
+		visible = { has_completed_focus = ELS_currency_controls }
+
+		available = {
+			has_completed_focus = ELS_currency_controls
+			NOT = { has_country_flag = ELS_boynya_freeze_cd }
+		}
+
+		complete_effect = {
+			add_political_power = 80
+			add_stability = -0.03
+			set_country_flag = ELS_boynya_freeze_cd
+			add_timed_country_flag = { flag = ELS_boynya_freeze_cd days = 200 }
+		}
+	}
+
+	ELS_boynya_state_logistics_takeover = {
+		icon = GFX_decision_generic_infrastructure
+		category = ELS_anti_oligarch_category
+		cost = 75
+
+		visible = { has_completed_focus = ELS_currency_controls }
+
+		available = {
+			has_completed_focus = ELS_currency_controls
+			314 = { infrastructure < 7 }
+		}
+
+		complete_effect = {
+			314 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_stability = -0.02
+		}
+	}
+
+	ELS_boynya_anti_smuggling_raids = {
+		icon = GFX_decision_generic_security
+		category = ELS_anti_oligarch_category
+		cost = 55
+
+		visible = { has_completed_focus = ELS_currency_controls }
+
+		available = {
+			has_completed_focus = ELS_currency_controls
+			has_war = no
+		}
+
+		complete_effect = {
+			random_list = {
+				60 = { add_stability = 0.02 }
+				40 = { add_stability = -0.03 add_war_support = 0.02 }
+			}
+		}
+	}
+
+	ELS_boynya_emergency_tribunals = {
+		icon = GFX_decision_generic_security
+		category = ELS_anti_oligarch_category
+		cost = 90
+
+		visible = { has_completed_focus = ELS_currency_controls }
+
+		available = {
+			has_completed_focus = ELS_currency_controls
+			has_stability < 0.55
+		}
+
+		complete_effect = {
+			add_stability = 0.04
+			add_political_power = -60
+			add_war_support = 0.02
+		}
+	}
+
+	ELS_boynya_mandatory_labor = {
+		icon = GFX_decision_generic_manpower
+		category = ELS_anti_oligarch_category
+		cost = 65
+
+		visible = { has_completed_focus = ELS_currency_controls }
+
+		available = {
+			has_completed_focus = ELS_currency_controls
+		}
+
+		complete_effect = {
+			add_manpower = 25000
+			add_stability = -0.02
+		}
+	}
+}

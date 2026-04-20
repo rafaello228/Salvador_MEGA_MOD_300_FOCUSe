@@ -1,0 +1,3066 @@
+focus_tree = {
+	id = ELS_focus_tree_final
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ELS
+		}
+	}
+	default = no
+
+	# ==========================================
+	# КОРЕНЬ: СУДЬБА НАЦИИ
+	# ==========================================
+	focus = {
+		id = ELS_political_start
+		icon = GFX_goal_generic_major_alliance
+		x = 30
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+
+	# --- ЛЕВАЯ ВЕТКА: ЖЕЛЕЗНЫЙ КУЛАК (ФАШИЗМ) --- (x + 4, условия/эффекты НЕ МЕНЯЛ)
+
+	focus = {
+		id = ELS_fascist_path
+		icon = GFX_goal_generic_political_advisors
+		prerequisite = { focus = ELS_political_start }
+		mutually_exclusive = { focus = ELS_democratic_path focus = ELS_communist_path focus = ELS_shaman_path }
+		x = 14
+		y = 1
+		cost = 7
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ELS_militarism_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_total_consolidation
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = ELS_fascist_path }
+		x = 14
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_stability = 0.1
+			add_war_support = 0.1
+			add_ideas = ELS_security_state
+		}
+	}
+
+	focus = {
+		id = ELS_purge_elites
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_total_consolidation }
+		x = 14
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_ideas = ELS_volunteer_corps
+		}
+	}
+
+	focus = {
+		id = ELS_military_state
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = ELS_purge_elites }
+		x = 14
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_military_state_spirit
+			add_army_experience = 25
+		}
+	}
+
+	# ------------------- Доктрина молнии -------------------
+
+	focus = {
+		id = ELS_central_lightning
+		icon = GFX_goal_generic_army_speed
+		prerequisite = { focus = ELS_military_state }
+		x = 11
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_lightning_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_war_economy_push
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_military_state }
+		x = 15
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_war_industry
+			set_economy = war_economy
+		}
+	}
+
+	# ------------------- Федеративная пропаганда -------------------
+
+	focus = {
+		id = ELS_federal_propaganda
+		icon = GFX_goal_generic_imperialism
+		prerequisite = { focus = ELS_military_state }
+		x = 13
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.15
+		}
+	}
+
+	# ------------------- 3 ФОКУСА НА ЗАХВАТ (HON/GUA/NIC/COS/PAN) -------------------
+
+	focus = {
+		id = ELS_central_union_ultimatums
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_federal_propaganda }
+		x = 13
+		y = 6
+		cost = 10
+
+		available = {
+			has_government = fascism
+		}
+
+		completion_reward = {
+			if = { limit = { HON = { exists = yes } } HON = { country_event = { id = els.510 days = 1 } } }
+			if = { limit = { GUA = { exists = yes } } GUA = { country_event = { id = els.511 days = 1 } } }
+			if = { limit = { NIC = { exists = yes } } NIC = { country_event = { id = els.512 days = 1 } } }
+			if = { limit = { COS = { exists = yes } } COS = { country_event = { id = els.513 days = 1 } } }
+			if = { limit = { PAN = { exists = yes } } PAN = { country_event = { id = els.514 days = 1 } } }
+
+			add_political_power = 25
+		}
+	}
+	
+	focus = {
+		id = ELS_buy_panama_canal
+		icon = GFX_goal_generic_trade
+		prerequisite = {
+			focus = ELS_federal_propaganda
+		}
+		x = 11
+		y = 6
+		cost = 10
+
+		available = {
+			USA = { exists = yes }
+			NOT = { has_war_with = USA }
+			world_tension < 0.6
+		}
+
+		completion_reward = {
+			# только предложение, всё решает ивент
+			USA = { country_event = { id = els.300 days = 3 } }
+		}
+	}
+	focus = {
+		id = ELS_alliance_authority
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_military_state }
+	#mutually_exclusive = { focus = ELS_contact_axis }
+		x = 17
+		y = 6
+		cost = 5
+
+		available = {
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+
+			# Разрешаем создание фракций
+			set_rule = { can_create_factions = yes }
+
+			# Флаг для открытия будущей ветки альянсов
+			set_country_flag = ELS_alliance_branch_enabled
+		}
+	}
+
+	# ------------------- Вступление в мировую Ось (x + 4) -------------------
+
+	focus = {
+		id = ELS_contact_axis
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_military_state }
+		mutually_exclusive = { focus = ELS_mexican_alignment }
+		x = 19
+		y = 6
+		cost = 5
+		completion_reward = {
+			GER = { country_event = { id = els.200 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = ELS_prepare_axis_membership
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_contact_axis }
+		x = 19
+		y = 7
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.1
+			add_ideas = ELS_axis_orientation
+		}
+	}
+
+	focus = {
+		id = ELS_join_axis
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_prepare_axis_membership }
+		x = 19
+		y = 8
+		cost = 10
+
+		available = {
+			GER = { has_government = fascism }
+			world_tension > 0.4
+			NOT = { is_in_faction = yes }
+		}
+
+		completion_reward = {
+			GER = { add_to_faction = ROOT }
+
+			add_political_power = 150
+			add_stability = 0.05
+			add_war_support = 0.15
+
+			add_command_power = 35
+			add_army_experience = 30
+			add_air_experience = 20
+
+			add_tech_bonus = { name = ELS_axis_land_doc bonus = 0.75 uses = 1 category = land_doctrine }
+			add_tech_bonus = { name = ELS_axis_air_doc  bonus = 0.75 uses = 1 category = air_doctrine }
+
+			add_equipment_to_stockpile = { type = infantry_equipment  amount = 5000 producer = GER }
+			add_equipment_to_stockpile = { type = support_equipment   amount = 800  producer = GER }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 400  producer = GER }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300  producer = GER }
+			add_equipment_to_stockpile = { type = fighter_equipment   amount = 50   producer = GER }
+
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	# =========================================================
+	# ФАШИСТСКАЯ ВЕТКА: ТЕРРИТОРИАЛЬНЫЕ ТРЕБОВАНИЯ
+	# =========================================================
+
+
+	focus = {
+		id = ELS_demand_belize_compensation
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = ELS_central_union_ultimatums }
+		x = 13
+		y = 9
+		cost = 5
+		
+		available = {
+			has_government = fascism
+			ENG = { exists = yes }
+			NOT = { owns_state = 313 }
+		}
+
+		bypass = {
+			owns_state = 313
+		}
+
+		completion_reward = {
+			news_event = { id = els_news.1 hours = 6 }
+			add_state_claim = 313
+			ENG = {
+				country_event = { id = els_fash.100 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_demand_mexican_borderlands
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = ELS_central_union_ultimatums }
+		x = 15
+		y = 9
+		cost = 5
+
+		available = {
+			has_government = fascism
+			MEX = { exists = yes }
+			NOT = { owns_state = 474 }
+		}
+
+		bypass = {
+			owns_state = 474
+		}
+		completion_reward = {
+			news_event = { id = els_news.4 hours = 6 }
+			add_state_claim = 474
+			MEX = {
+				country_event = { id = els_fash.200 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_british_refusal_revenge
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_demand_belize_compensation }
+		x = 12
+		y = 10
+		cost = 5
+
+		available = {
+			has_government = fascism
+			has_country_flag = ELS_ENG_refused_313
+		}
+
+		bypass = {
+			owns_state = 313
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			create_wargoal = {
+				type = annex_everything
+				target = ENG
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_mexican_refusal_revenge
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_demand_mexican_borderlands }
+		x = 16
+		y = 10
+		cost = 5
+
+		available = {
+			has_government = fascism
+			has_country_flag = ELS_MEX_refused_474
+		}
+
+		bypass = {
+			owns_state = 474
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			create_wargoal = {
+				type = annex_everything
+				target = MEX
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_integrate_reclaimed_lands
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = {
+			focus = ELS_demand_belize_compensation
+			focus = ELS_demand_mexican_borderlands
+		}
+		x = 14
+		y = 11
+		cost = 8
+
+		available = {
+			has_government = fascism
+			OR = {
+				owns_state = 313
+				owns_state = 474
+			}
+		}
+
+		completion_reward = {
+			add_stability = 0.03
+			add_war_support = 0.03
+
+			if = {
+				limit = { owns_state = 313 }
+				313 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+
+			if = {
+				limit = { owns_state = 474 }
+				474 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = ELS_demand_colombian_territory
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = ELS_central_union_ultimatums }
+		x = 12
+		y = 7
+		cost = 5
+
+		available = {
+			has_government = fascism
+			COL = { exists = yes }
+			NOT = { owns_state = 486 }
+			NOT = { owns_state = 306 }
+			NOT = { owns_state = 493 }
+		}
+		bypass = {
+			owns_state = 486
+			owns_state = 306
+			owns_state = 493
+		}
+
+		completion_reward = {
+			news_event = { id = els_news.7 hours = 6 }
+			
+			COL = {
+				country_event = { id = els_fash.300 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_colombian_refusal_revenge
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_demand_colombian_territory }
+		x = 12
+		y = 8
+		cost = 5
+
+		available = {
+			has_government = fascism
+			has_country_flag = ELS_COL_refused_state
+		}
+
+		bypass = {
+			owns_state = 306
+			owns_state = 493
+			owns_state = 486
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			create_wargoal = {
+				type = annex_everything
+				target = COL
+			}
+		}
+	}
+	# =========================================================
+	# ДЕМОКРАТИЧЕСКАЯ ВЕТКА — РЕСПУБЛИКА ИСТМУСА
+	# x-сетка уже сдвинута вправо
+	# =========================================================
+
+	focus = {
+		id = ELS_democratic_path
+		icon = GFX_goal_generic_constitution
+		prerequisite = { focus = ELS_political_start }
+		mutually_exclusive = { focus = ELS_fascist_path focus = ELS_communist_path focus = ELS_shaman_path }
+		x = 30
+		y = 1
+		cost = 7
+		completion_reward = {
+			add_stability = 0.04
+			add_ideas = ELS_republic_in_transition_1
+			set_politics = {
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_restore_republic
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_democratic_path }
+		x = 30
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = -0.02
+		}
+	}
+
+	focus = {
+		id = ELS_prepare_free_elections
+		icon = GFX_goal_generic_democratic_elections
+		prerequisite = { focus = ELS_restore_republic }
+		x = 30
+		y = 3
+		cost = 5
+		completion_reward = {
+			country_event = { id = els_dem.10 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ELS_republican_victory
+		icon = GFX_goal_generic_constitution
+		prerequisite = { focus = ELS_prepare_free_elections }
+		x = 30
+		y = 4
+		cost = 10
+		available = {
+			has_country_flag = ELS_democratic_election_won
+		}
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_stability = 0.08
+			swap_ideas = {
+				remove_idea = ELS_republic_in_transition_1
+				add_idea = ELS_republic_in_transition_2
+			}
+		}
+	}
+
+	# =========================================================
+	# ВНУТРЕННЯЯ РЕСПУБЛИКА
+	# =========================================================
+
+	focus = {
+		id = ELS_womens_suffrage
+		icon = GFX_goal_generic_democratic_elections
+		prerequisite = { focus = ELS_republican_victory }
+		x = 27
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = ELS_womens_suffrage_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_radio_libertad
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = ELS_republican_victory }
+		x = 30
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_radio_libertad_spirit
+			set_country_flag = ELS_radio_libertad_enabled
+			set_country_flag = ELS_unlock_internal_affairs
+		}
+	}
+
+	focus = {
+		id = ELS_civic_republic
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_republican_victory }
+		x = 33
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_stability = 0.04
+			add_ideas = ELS_civic_republic_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_local_self_government
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_womens_suffrage }
+		x = 26
+		y = 6
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_public_school_network
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = ELS_civic_republic }
+		x = 34
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_manpower = 10000
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = ELS_university_of_san_salvador
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = {
+			focus = ELS_local_self_government
+			focus = ELS_public_school_network
+		}
+		x = 30
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = ELS_regional_university_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_law_of_political_asylum
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_university_of_san_salvador }
+		x = 30
+		y = 8
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_asylum_law_active
+			set_country_flag = ELS_democratic_regional_decisions
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ELS_republican_guardrails
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_law_of_political_asylum }
+		x = 29
+		y = 9
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_republican_guardrails_spirit
+		}
+	}
+
+	# =========================================================
+	# ЭКСПОРТНЫЕ ДОМА И АУДИТ
+	# =========================================================
+
+	focus = {
+		id = ELS_truth_and_accounts_commission
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = ELS_republican_victory }
+		x = 36
+		y = 5
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_democratic_audit_enabled
+			set_country_flag = ELS_democratic_internal_affairs
+		}
+	}
+
+	focus = {
+		id = ELS_revenue_transparency_law
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_truth_and_accounts_commission }
+		x = 36
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = ELS_revenue_transparency_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_break_the_export_cartels
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_revenue_transparency_law }
+		x = 36
+		y = 7
+		cost = 10
+		available = {
+			has_country_flag = ELS_export_houses_settled
+		}
+		completion_reward = {
+			if = {
+				limit = { has_idea = ELS_coffee_oligarchs_spirit }
+				swap_ideas = {
+					remove_idea = ELS_coffee_oligarchs_spirit
+					add_idea = ELS_regulated_export_houses
+				}
+			}
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = ELS_export_credit_agency
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_break_the_export_cartels }
+		x = 36
+		y = 8
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_export_credit_board
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_democratic_market_order
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_export_credit_agency }
+		x = 36
+		y = 9
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_democratic_market_order_spirit
+		}
+	}
+
+	# =========================================================
+	# КОНГРЕСС В САН-САЛЬВАДОРЕ / РЕГИОНАЛЬНЫЙ БЛОК
+	# =========================================================
+
+	focus = {
+		id = ELS_congress_of_san_salvador
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = ELS_republican_victory }
+		x = 23
+		y = 5
+		cost = 5
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			set_country_flag = ELS_democratic_congress_active
+			set_country_flag = ELS_alliance_branch_enabled
+
+			GUA = { country_event = { id = els_dem.100 days = 2 } }
+			HON = { country_event = { id = els_dem.101 days = 2 } }
+			NIC = { country_event = { id = els_dem.102 days = 2 } }
+			COS = { country_event = { id = els_dem.103 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = ELS_central_american_charter
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_congress_of_san_salvador }
+		x = 23
+		y = 6
+		cost = 10
+		available = {
+			has_government = democratic
+			NOT = { is_in_faction = yes }
+		}
+		completion_reward = {
+			create_faction = "Central_American_Democratic_League"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ELS_joint_market_protocols
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_central_american_charter }
+		x = 22
+		y = 7
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_joint_market_protocols_spirit
+			set_country_flag = ELS_joint_market_protocols_active
+			set_country_flag = ELS_democratic_regional_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_support_liberal_parties
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = ELS_central_american_charter }
+		x = 24
+		y = 7
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_support_liberal_parties_active
+			set_country_flag = ELS_democratic_regional_decisions
+
+			GUA = { country_event = { id = els_dem.110 days = 2 } }
+			HON = { country_event = { id = els_dem.111 days = 2 } }
+			NIC = { country_event = { id = els_dem.112 days = 2 } }
+			COS = { country_event = { id = els_dem.113 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = ELS_radio_free_central_america
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = ELS_support_liberal_parties }
+		x = 24
+		y = 8
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_radio_free_central_america_spirit
+			set_country_flag = ELS_color_revolution_tools_unlocked
+			set_country_flag = ELS_democratic_regional_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_committee_for_democratic_transition
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_radio_free_central_america }
+		x = 24
+		y = 9
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_committee_for_democratic_transition_active
+			set_country_flag = ELS_democratic_regional_decisions
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = ELS_interamerican_arbitration_court
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_joint_market_protocols }
+		x = 22
+		y = 8
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_arbitration_court_active
+			set_country_flag = ELS_democratic_regional_decisions
+			add_ideas = ELS_arbitration_court_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_collective_security_guarantees
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_interamerican_arbitration_court }
+		x = 22
+		y = 9
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.03
+			set_country_flag = ELS_collective_security_active
+		}
+	}
+
+	focus = {
+		id = ELS_central_bank_of_development
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = {
+			focus = ELS_committee_for_democratic_transition
+			focus = ELS_collective_security_guarantees
+		}
+		x = 23
+		y = 10
+		cost = 10
+		completion_reward = {
+			add_ideas = ELS_development_bank_spirit
+			set_country_flag = ELS_cadb_enabled
+			set_country_flag = ELS_democratic_regional_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_regional_reconstruction_fund
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_central_bank_of_development }
+		x = 22
+		y = 11
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_regional_reconstruction_fund_active
+			set_country_flag = ELS_democratic_regional_decisions
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_dependent_trade_network
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_central_bank_of_development }
+		x = 26
+		y = 13
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_dependent_trade_network_spirit
+			set_country_flag = ELS_dependent_trade_network_active
+			set_country_flag = ELS_democratic_regional_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_unified_defense_command
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_central_bank_of_development }
+		x = 23
+		y = 12
+		cost = 10
+		available = {
+			is_faction_leader = yes
+		}
+		completion_reward = {
+			add_army_experience = 25
+			add_command_power = 25
+			add_ideas = ELS_unified_defense_spirit
+			set_country_flag = ELS_unified_defense_command_active
+			set_country_flag = ELS_democratic_regional_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_joint_officer_academies
+		icon = GFX_goal_generic_army_war_college
+		prerequisite = { focus = ELS_unified_defense_command }
+		x = 21
+		y = 13
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = {
+				name = ELS_regional_land_doc
+				bonus = 0.75
+				uses = 1
+				category = land_doctrine
+			}
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = ELS_expeditionary_command_system
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_unified_defense_command }
+		x = 24
+		y = 13
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_expeditionary_command_system_active
+			set_country_flag = ELS_democratic_regional_decisions
+			add_ideas = ELS_expeditionary_command_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_democratic_hegemony_of_the_isthmus
+		icon = GFX_goal_generic_national_unity
+		prerequisite = {
+			focus = ELS_joint_officer_academies
+			focus = ELS_expeditionary_command_system
+			focus = ELS_dependent_trade_network
+		}
+		x = 23
+		y = 14
+		cost = 10
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.05
+			add_ideas = ELS_democratic_hegemony_spirit
+		}
+	}
+
+	# =========================================================
+	# ПАНАМЕРИКАНСКАЯ / США ЛИНИЯ
+	# =========================================================
+
+	focus = {
+		id = ELS_good_neighbor_policy
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_republican_victory }
+		x = 39
+		y = 5
+		cost = 5
+		available = {
+			USA = { exists = yes }
+			NOT = { has_war_with = USA }
+		}
+
+	}
+
+	focus = {
+		id = ELS_request_interamerican_credit
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_good_neighbor_policy }
+		x = 38
+		y = 6
+		cost = 5
+		available = {
+			USA = { exists = yes }
+			NOT = { has_war_with = USA }
+		}
+		completion_reward = {
+			set_country_flag = ELS_can_request_us_credit
+			set_country_flag = ELS_democratic_regional_decisions
+
+			USA = { country_event = { id = els_dem.200 days = 3 } }
+
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_request_us_military_mission
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = ELS_good_neighbor_policy }
+		x = 40
+		y = 6
+		cost = 5
+		available = {
+			USA = { exists = yes }
+			NOT = { has_war_with = USA }
+		}
+		completion_reward = {
+			set_country_flag = ELS_can_request_us_military_mission
+			set_country_flag = ELS_democratic_regional_decisions
+
+			USA = { country_event = { id = els_dem.210 days = 3 } }
+
+			add_army_experience = 15
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = ELS_panamerican_observer_missions
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = {
+			focus = ELS_request_interamerican_credit
+			focus = ELS_request_us_military_mission
+		}
+		x = 38
+		y = 7
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_panamerican_observer_spirit
+			set_country_flag = ELS_panamerican_observer_missions_active
+		}
+	}
+
+	focus = {
+		id = ELS_showcase_of_the_americas
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = ELS_panamerican_observer_missions }
+		x = 38
+		y = 12
+		cost = 10
+		completion_reward = {
+			add_stability = 0.06
+			add_ideas = ELS_showcase_republic_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_interamerican_training_program
+		icon = GFX_goal_generic_army_war_college
+		prerequisite = { focus = ELS_showcase_of_the_americas }
+		x = 38
+		y = 13
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = {
+				name = ELS_us_advisory_doctrine
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = USA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = USA }
+		}
+	}
+
+	focus = {
+		id = ELS_interamerican_airfields
+		icon = GFX_goal_generic_construct_air_base
+		prerequisite = { focus = ELS_showcase_of_the_americas }
+		x = 40
+		y = 13
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+			add_air_experience = 15
+		}
+	}
+
+	# =========================================================
+	# БЕЖЕНЦЫ / УГНЕТЁННЫЕ / КАДРЫ РЕГИОНА
+	# =========================================================
+
+	focus = {
+		id = ELS_refuge_for_the_exiled
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_law_of_political_asylum }
+		x = 31
+		y = 10
+		cost = 5
+		completion_reward = {
+			set_country_flag = ELS_refuge_for_the_exiled_active
+			set_country_flag = ELS_democratic_regional_decisions
+			add_manpower = 15000
+		}
+	}
+
+	focus = {
+		id = ELS_scientists_without_borders
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = ELS_refuge_for_the_exiled }
+		x = 31
+		y = 11
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_scientists_without_borders_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_officers_in_exile
+		icon = GFX_goal_generic_army_morale
+		prerequisite = { focus = ELS_refuge_for_the_exiled }
+		x = 29
+		y = 11
+		cost = 5
+		completion_reward = {
+			add_army_experience = 20
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = ELS_university_of_the_hemisphere
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = {
+			focus = ELS_scientists_without_borders
+			focus = ELS_officers_in_exile
+		}
+		x = 30
+		y = 12
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = ELS_university_of_the_hemisphere_spirit
+		}
+	}
+
+	# =========================================================
+	# ФИНАЛЫ
+	# =========================================================
+
+	focus = {
+		id = ELS_republic_of_open_doors
+		icon = GFX_goal_generic_political_reform
+		prerequisite = {
+			focus = ELS_democratic_market_order
+			focus = ELS_university_of_the_hemisphere
+		}
+		x = 33
+		y = 14
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ELS_republic_of_open_doors_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_bastion_of_democracy
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = {
+			focus = ELS_democratic_hegemony_of_the_isthmus
+			focus = ELS_showcase_of_the_americas
+			focus = ELS_republic_of_open_doors
+		}
+		x = 35
+		y = 15
+		cost = 10
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_ideas = ELS_bastion_of_democracy_spirit
+		}
+	}	
+	# --- ПРАВАЯ ВЕТКА: ГОЛОС ПРЕДКОВ (ШАМАН) ---
+	focus = {
+		id = ELS_shaman_path 
+		icon = GFX_ELS_shaman_path
+		prerequisite = { focus = ELS_political_start }
+		mutually_exclusive = { focus = ELS_fascist_path focus = ELS_democratic_path focus = ELS_communist_path }
+		x = 35
+		y = 1
+		cost = 7
+		completion_reward = {
+			set_politics = { ruling_party = neutrality }
+			add_stability = 0.2
+			# Вызываем упрощенный ID ивента
+			country_event = { id = els.2 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ELS_shaman_blessing
+		icon = GFX_ELS_shaman
+		prerequisite = { focus = ELS_shaman_path }
+		x = 35
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_shaman_protection
+		}
+	}
+
+	focus = {
+		id = ELS_sacred_isolation
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = ELS_shaman_blessing }
+		x = 35
+		y = 3
+		cost = 10
+		completion_reward = {
+			314 = { add_extra_state_shared_building_slots = 5 }
+			add_stability = 0.3
+		}
+	}
+	
+
+	#############################################
+
+	# --- ПРАВАЯ ВЕТКА: НАРОДНЫЙ ФРОНТ (КОММУНИЗМ) ---
+	focus = {
+	id = ELS_communist_path
+	icon = GFX_goal_generic_political_pressure
+	prerequisite = { focus = ELS_political_start }
+	mutually_exclusive = { focus = ELS_fascist_path focus = ELS_democratic_path focus = ELS_shaman_path }
+	x = 45
+	y = 1
+	cost = 7
+	completion_reward = {
+		# НЕ ставим власть сразу — только подполье
+		add_political_power = 50
+		add_stability = -0.02
+
+		# Дрейф коммунизма "в неделю" (уровень 1)
+		add_ideas = ELS_red_agitation_lvl1
+	}
+}
+
+focus = {
+	id = ELS_remember_1932
+	icon = GFX_goal_generic_propaganda
+	prerequisite = { focus = ELS_communist_path }
+	x = 45
+	y = 2
+	cost = 5
+	completion_reward = {
+		add_political_power = 50
+		add_stability = -0.01
+		add_war_support = 0.03
+
+		# Усиливаем подполье (lvl1 -> lvl2)
+		swap_ideas = {
+			remove_idea = ELS_red_agitation_lvl1
+			add_idea = ELS_red_agitation_lvl2
+		}
+
+		# Открываем решения на рост коммунизма
+		set_country_flag = ELS_red_front_decisions
+	}
+}
+
+focus = {
+	id = ELS_build_mass_base
+	icon = GFX_goal_generic_mass_production
+	prerequisite = { focus = ELS_remember_1932 }
+	x = 45
+	y = 3
+	cost = 5
+	completion_reward = {
+		add_political_power = 75
+		add_stability = -0.02
+
+		# Ещё усиление дрейфа (lvl2 -> lvl3)
+		swap_ideas = {
+			remove_idea = ELS_red_agitation_lvl2
+			add_idea = ELS_red_agitation_lvl3
+		}
+	}
+}
+
+focus = {
+	id = ELS_take_power_red_front
+	icon = GFX_goal_generic_coup
+	prerequisite = { focus = ELS_build_mass_base }
+	x = 45
+	y = 4
+	cost = 10
+
+	available = {
+		# Требуем набранную поддержку коммунизма
+		communism > 0.45
+	}
+
+	completion_reward = {
+		set_politics = { ruling_party = communism }
+		add_political_power = 100
+		add_stability = 0.03
+		add_war_support = 0.05
+
+		# Подполье больше не нужно — снимаем агитацию
+		if = {
+			limit = { has_idea = ELS_red_agitation_lvl1 }
+			remove_ideas = ELS_red_agitation_lvl1
+		}
+		if = {
+			limit = { has_idea = ELS_red_agitation_lvl2 }
+			remove_ideas = ELS_red_agitation_lvl2
+		}
+		if = {
+			limit = { has_idea = ELS_red_agitation_lvl3 }
+			remove_ideas = ELS_red_agitation_lvl3
+		}
+	}
+}
+
+	# ------------------- ВНУТРЕННЯЯ ПЕРЕСТРОЙКА (ТВОИ ФОКУСЫ, ТОЛЬКО ПЕРЕВЯЗАНЫ) -------------------
+
+	focus = {
+		id = ELS_union_legalization
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_take_power_red_front }
+		x = 44
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = ELS_land_reform
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = ELS_take_power_red_front }
+		x = 46
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = ELS_nationalize_oligarchs
+		icon = GFX_goal_generic_nationalization
+		prerequisite = { focus = ELS_land_reform }
+		x = 46
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ELS_workers_militia
+		icon = GFX_goal_generic_army_morale
+		prerequisite = { focus = ELS_union_legalization }
+		x = 44
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_manpower = 25000
+			add_army_experience = 15
+		}
+	}
+
+	# ------------------- СОВЕТСКАЯ ЛИНИЯ (ТВОИ ФОКУСЫ, ПЕРЕВЯЗАНЫ НА ПОБЕДУ КРАСНЫХ) -------------------
+
+		focus = {
+		id = ELS_soviet_diplomatic_mission
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_take_power_red_front } # или как у тебя сейчас
+		x = 45
+		y = 7
+		cost = 5
+		available = { SOV = { exists = yes } }
+		completion_reward = {
+			add_political_power = 50
+
+			# МЫ улучшаем отношения с СССР
+			add_opinion_modifier = { target = SOV modifier = ELS_soviet_mission_opinion }
+
+			# И СССР улучшают отношения с нами (взаимно)
+			SOV = { add_opinion_modifier = { target = ELS modifier = ELS_soviet_mission_opinion } }
+			
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment  amount = 120 producer = SOV }
+
+			}
+		}
+
+	focus = {
+		id = ELS_red_army_advisors
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = ELS_soviet_diplomatic_mission }
+		x = 43
+		y = 8
+		cost = 5
+		available = {
+			SOV = { has_government = communism }
+		}
+		completion_reward = {
+			add_army_experience = 25
+			add_command_power = 20
+			add_tech_bonus = { name = ELS_red_doc bonus = 0.75 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = ELS_soviet_economic_aid
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = ELS_soviet_diplomatic_mission }
+		x = 45
+		y = 8
+		cost = 5
+		available = {
+			SOV = { has_government = communism }
+		}
+		completion_reward = {
+			add_political_power = 50
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 1 }
+			random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ELS_soviet_arms_shipments
+		icon = GFX_goal_generic_army_equipment
+		prerequisite = { focus = ELS_red_army_advisors focus = ELS_soviet_economic_aid }
+		x = 44
+		y = 9
+		cost = 10
+		available = {
+			SOV = { has_government = communism }
+		}
+		completion_reward = {
+			add_political_power = 100
+			add_army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment  amount = 6000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment   amount = 900  producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 500  producer = SOV }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400  producer = SOV }
+		}
+	}
+
+	focus = {
+		id = ELS_join_comintern
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_soviet_diplomatic_mission }
+		x = 47
+		y = 8
+		cost = 10
+		available = {
+			SOV = { exists = yes has_government = communism is_in_faction = yes }
+			world_tension > 0.25
+			NOT = { is_in_faction = yes }
+			NOT = { is_in_faction_with = SOV }
+		}
+		completion_reward = {
+			SOV = { country_event = { id = els.221 days = 1 } }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = ELS_comintern_contract
+		icon = GFX_goal_generic_diplomacy
+		prerequisite = { focus = ELS_join_comintern }
+		x = 47
+		y = 9
+		cost = 5
+		available = {
+			is_in_faction_with = SOV
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 75
+		}
+	}
+
+	# Альтернатива Коминтерну: свой красный блок
+	focus = {
+		id = ELS_found_peoples_bloc
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = ELS_soviet_diplomatic_mission }
+		mutually_exclusive = { focus = ELS_join_comintern }
+		x = 49
+		y = 8
+		cost = 10
+		available = { NOT = { is_in_faction = yes } }
+		completion_reward = {
+			create_faction = "Central_American_Peoples_Bloc"
+			add_political_power = 150
+			add_stability = 0.05
+		}
+	}
+
+	# ==========================================
+	# СТВОЛ: ВОЕННАЯ АКАДЕМИЯ (x=5)
+	# ==========================================
+	focus = {
+		id = ELS_army_start
+		icon = GFX_goal_generic_army_doctrines
+		x = 5
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_experience = { area = land value = 15 }
+			add_tech_bonus = { name = land_doc_bonus bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = ELS_general_staff
+		icon = GFX_goal_generic_army_war_college
+		prerequisite = { focus = ELS_army_start }
+		x = 5
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_political_power = 50
+			add_command_power = 20
+			add_ideas = ELS_general_staff_idea
+			set_country_flag = ELS_mass_mobilization
+			add_manpower = 10000
+		}
+	}
+
+# Фокус 1: Создание
+	focus = {
+		id = ELS_SALOOO_formation
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = ELS_general_staff }
+		x = 7
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_army_experience = 10
+			add_ideas = ELS_salooo_idea # Накладываем базу
+		}
+	}
+
+	# Фокус 2: Улучшаем (Скорость)
+	focus = {
+		id = ELS_jungle_cavalry
+		icon = GFX_goal_generic_army_sp_artillery
+		prerequisite = { focus = ELS_SALOOO_formation }
+		x = 7
+		y = 3
+		cost = 5
+		completion_reward = {
+			# Просто кидаем новую версию идеи, она заменит старую
+			swap_ideas = {
+				remove_idea = ELS_salooo_idea
+				add_idea = ELS_salooo_idea_2
+			}
+		}
+	}
+
+
+
+	# --- ВЕТКА 2: ПЕХОТА И СТАНДАРТ (ВЛЕВО x=1..3) ---
+	focus = {
+		id = ELS_infantry_modernization
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_general_staff }
+		x = 3
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_infantry_attack_bonus
+			add_tech_bonus = { name = infantry_bonus bonus = 0.5 uses = 2 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = ELS_infantry_modernization_1
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_infantry_modernization }
+		x = 3
+		y = 3
+		cost = 5
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ELS_infantry_attack_bonus
+				add_idea = ELS_infantry_attack_bonus_1
+			}
+		}
+	}
+	focus = {
+		id = ELS_infantry_modernization_2
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_infantry_modernization_1 }
+		x = 3
+		y = 4
+		cost = 5
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ELS_infantry_attack_bonus_1
+				add_idea = ELS_infantry_attack_bonus_2
+			}
+		}
+	}
+	focus = {
+		id = ELS_infantry_modernization_3
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_infantry_modernization_2 }
+		x = 3
+		y = 5
+		cost = 5
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ELS_infantry_attack_bonus_2
+				add_idea = ELS_infantry_attack_bonus_3
+			}
+		}
+	}
+	focus = {
+		id = ELS_infantry_modernization_4
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_infantry_modernization_1 }
+		x = 1
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_infantry_defence_bonus_1
+		}
+	}
+	focus = {
+		id = ELS_infantry_modernization_5
+		icon = GFX_goal_generic_infantry_weapons
+		prerequisite = { focus = ELS_infantry_modernization_4 }
+		x = 1
+		y = 5
+		cost = 5
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ELS_infantry_defence_bonus_1
+				add_idea = ELS_infantry_defence_bonus_2
+			}
+		}
+	}
+	focus = {
+		id = ELS_artillery_effort
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = ELS_army_start }
+		x = -4
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = { name = art_bonus bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = ELS_anti_tank_def
+		icon = GFX_goal_generic_army_at
+		prerequisite = { focus = ELS_artillery_effort }
+		x = -4
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = {
+				name = ELS_anti_tank_def # Используем ID своего фокуса для локализации
+				bonus = 0.5 
+				uses = 1
+				category = cat_anti_tank # ВОТ ОНО, РАБОЧЕЕ ИМЯ
+			}
+		}
+	}
+
+	# --- ВЕТКА 3: БРОНЕТЕХНИКА (ЦЕНТР x=5) ---
+	focus = {
+		id = ELS_motorization_program
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = ELS_general_staff }
+		x = 5
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = { name = motor_bonus bonus = 0.5 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = ELS_light_tanks_import
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = ELS_motorization_program }
+		x = 5
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = { name = tank_bonus bonus = 0.5 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+			id = ELS_border_forts
+			icon = GFX_ELS_mega_bunker
+			prerequisite = { focus = ELS_army_start }
+			x = -5
+			y = 1
+			cost = 7
+			completion_reward = {
+				# Сначала даем слоты в стейте (на всякий)
+				314 = { add_extra_state_shared_building_slots = 2 }
+				
+				# Команда прямого создания зданий
+				random_owned_controlled_state = {
+					# level = 2 добавит +2 уровня к текущим
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+			
+	focus = {
+			id = ELS_border_forts_2
+			icon = GFX_ELS_mega_bunker_2
+			prerequisite = { focus = ELS_border_forts }
+			x = -5
+			y = 2
+			cost = 7
+			completion_reward = {
+				# Команда прямого создания зданий
+				random_owned_controlled_state = {
+					# level = 2 добавит +2 уровня к текущим
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+							}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	# ==========================================
+	# ПРОМЫШЛЕННОСТЬ: "ПЯТИЛЕТКА ЗА 4 ГОДА" (ELS)
+	# СТРОГО ВЕРТИКАЛЬНЫЕ КОЛОННЫ, МИНИМУМ СВЯЗЕЙ
+	# y начинается с 17
+	# ==========================================
+
+	# -------------------- КОРЕНЬ --------------------
+	focus = {
+		id = ELS_industry_start
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 37
+		y = 17
+		cost = 5
+		completion_reward = {
+			314 = { add_extra_state_shared_building_slots = 2 }
+		}
+	}
+
+	focus = {
+		id = ELS_four_year_plan
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_industry_start }
+		x = 37
+		y = 18
+		cost = 10
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+			add_timed_idea = {
+				idea = ELS_four_year_five_year_plan
+				days = 1460
+			}
+		}
+	}
+
+	# =========================================================
+	# КОЛОННА A (x=31): ЗАВОДЫ -> ВПК
+	# =========================================================
+	focus = {
+		id = ELS_factories_main
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 31
+		y = 19
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = ELS_civ_factory_1
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_factories_main }
+		x = 31
+		y = 20
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_civ_factory_2
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_civ_factory_1 }
+		x = 31
+		y = 21
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_civ_factory_3
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_civ_factory_2 }
+		x = 31
+		y = 22
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_mil_factory_1
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 29
+		y = 19
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_mil_factory_2
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = ELS_mil_factory_1 }
+		x = 29
+		y = 20
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_mil_factory_3
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = ELS_mil_factory_2 }
+		x = 29
+		y = 21
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_domestic_arms_program
+		icon = GFX_goal_generic_army_equipment
+		prerequisite = { focus = ELS_mil_factory_3 }
+		x = 29
+		y = 22
+		cost = 5
+		completion_reward = {
+			random_list = {
+				10 = {
+					add_stability = 0.2
+				}
+				10 = {
+					add_manpower = 10000
+				}
+				10 = {
+					add_war_support = 0.2
+				}
+				10 = {
+					army_experience = 100
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_military_industrial_complex
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = {
+			focus = ELS_domestic_arms_program
+			focus = ELS_civ_factory_3
+		}
+		x = 30
+		y = 27
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	# =========================================================
+	# КОЛОННА B (x=37): РЕСУРСЫ -> ЭЛЕКТРОНИКА -> СЛОТ -> ЭЛЕКТРИФИКАЦИЯ -> ГИГАНТ
+	# =========================================================
+	focus = {
+		id = ELS_resource_exploration
+		icon = GFX_goal_generic_extract_steel
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 37
+		y = 19
+		cost = 7
+		completion_reward = { 314 = { add_resource = { type = steel amount = 9 } } }
+	}
+
+	focus = {
+		id = ELS_iron_prospecting
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = ELS_resource_exploration }
+		x = 35
+		y = 20
+		cost = 7
+		available = {
+			num_of_factories > 14
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 20
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_tungsten_mining
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = ELS_iron_prospecting }
+		x = 35
+		y = 21
+		cost = 7
+		available = {
+			num_of_factories > 19
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = tungsten
+					amount = 15
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_oil_exploration
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = ELS_pan_american_highway }
+		x = 39
+		y = 22
+		cost = 2
+		available = {
+			num_of_factories > 12
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_oil_exploration_1
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = ELS_pan_american_highway }
+		x = 41
+		y = 22
+		cost = 14
+		available = {
+			num_of_factories > 45
+			owns_state = 302
+			owns_state = 303
+			owns_state = 304
+		}
+		completion_reward = {
+			304 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+			303 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+			302 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_refinery_program
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = {
+			focus = ELS_oil_exploration
+			focus = ELS_oil_exploration_1
+		}
+		x = 41
+		y = 23
+		cost = 7
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_aluminum_mining
+		icon = GFX_goal_generic_extract_aluminum
+		prerequisite = { focus = ELS_resource_exploration }
+		x = 37
+		y = 20
+		cost = 7
+		completion_reward = { 314 = { add_resource = { type = aluminium amount = 4 } } }
+	}
+
+	focus = {
+		id = ELS_electronics_focus
+		icon = GFX_goal_generic_electronic_and_nuclear_networking
+		prerequisite = { focus = ELS_aluminum_mining }
+		x = 37
+		y = 21
+		cost = 5
+		completion_reward = {
+			add_tech_bonus = { name = electronics_bonus bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = ELS_research_slot
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = ELS_electronics_focus }
+		x = 37
+		y = 22
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = { add_research_slot = 1 }
+	}
+
+	focus = {
+		id = ELS_labor_brigades
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 35
+		y = 19
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_labor_brigades_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_electrification_push
+		icon = GFX_goal_generic_power_grid
+		prerequisite = { focus = ELS_research_slot }
+		x = 37
+		y = 23
+		cost = 5
+		completion_reward = {
+			add_ideas = ELS_electrification_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_industrial_giant
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_electrification_push }
+		x = 37
+		y = 24
+		cost = 10
+		completion_reward = {
+			314 = { add_extra_state_shared_building_slots = 2 }
+			add_stability = 0.05
+		}
+	}
+
+	# =========================================================
+	# КОЛОННА C (x=43): ЛОГИСТИКА -> ПАНАМЕРИКАНКА
+	# =========================================================
+	focus = {
+		id = ELS_infrastructure_branch
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 40
+		y = 19
+		cost = 5
+		completion_reward = { random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+
+	focus = {
+		id = ELS_highway_network
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_infrastructure_branch }
+		x = 40
+		y = 20
+		cost = 5
+		completion_reward = { random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+
+	focus = {
+		id = ELS_pan_american_highway
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_highway_network }
+		x = 40
+		y = 21
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_stability = 0.03
+		}
+	}
+
+	# =========================================================
+	# КОЛОННА D (x=25): КОФЕ/КАКАО -> ПЕРЕРАБОТКА -> ОЛИГАРХИЯ -> АГРО -> МЕХАНИЗАЦИЯ
+	# =========================================================
+	focus = {
+		id = ELS_coffee_cocoa_board
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 25
+		y = 19
+		cost = 5
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = ELS_coffee_cocoa_board_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_processing_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = ELS_coffee_cocoa_board }
+		x = 25
+		y = 20
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_coffee_oligarchy
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_processing_industry }
+		x = 25
+		y = 21
+		cost = 5
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+			add_ideas = ELS_coffee_oligarchs_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_elite_question
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_coffee_oligarchy }
+		x = 20
+		y = 22
+		cost = 5
+
+		completion_reward = {
+			add_political_power = -100
+		}
+	}
+
+	focus = {
+		id = ELS_pact_with_coffee_houses
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_elite_question }
+		mutually_exclusive = { focus = ELS_anti_oligarch_decree }
+		x = 16
+		y = 23
+		cost = 5
+
+		completion_reward = {
+			add_political_power = -75
+			swap_ideas = {
+				remove_idea = ELS_coffee_oligarchs_grip
+				add_idea    = ELS_oligarch_compromise_1
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_tax_compromise
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_pact_with_coffee_houses }
+		x = 16
+		y = 24
+		cost = 5
+
+		completion_reward = {
+			add_political_power = -50
+			add_stability = -0.02
+			set_country_flag = ELS_unlock_compromise_decisions
+			set_country_flag = ELS_unlock_oligarch_rng
+		}
+	}
+
+	focus = {
+		id = ELS_harvest_credit_system
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_tax_compromise }
+		x = 16
+		y = 25
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = ELS_joint_processing_concessions
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = ELS_harvest_credit_system }
+		x = 16
+		y = 26
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_currency_stabilization
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_joint_processing_concessions }
+		x = 16
+		y = 27
+		cost = 5
+
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+			swap_ideas = {
+				remove_idea = ELS_oligarch_compromise_1
+				add_idea    = ELS_oligarch_compromise_2
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_export_funded_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_currency_stabilization }
+		cost = 5
+		x = 16
+		y = 28
+
+		completion_reward = {
+			314 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = ELS_coffee_industrial_consensus_focus
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_export_funded_infrastructure }
+		x = 16
+		y = 29
+		cost = 10
+
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+			swap_ideas = {
+				remove_idea = ELS_oligarch_compromise_2
+				add_idea    = ELS_coffee_industrial_consensus
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_anti_oligarch_decree
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = ELS_elite_question }
+		mutually_exclusive = { focus = ELS_pact_with_coffee_houses }
+		x = 22
+		y = 23
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.03
+			add_timed_idea = { idea = ELS_oligarch_war_stagnation days = 360 }
+		}
+	}
+
+	focus = {
+		id = ELS_currency_controls
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_anti_oligarch_decree }
+		x = 22
+		y = 24
+		cost = 5
+
+		completion_reward = {
+			add_political_power = -75
+			add_stability = -0.10
+			set_country_flag = ELS_unlock_anti_oligarch_decisions
+		}
+	}
+
+	focus = {
+		id = ELS_seize_export_warehouses
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_currency_controls }
+		x = 22
+		y = 25
+		cost = 5
+
+		completion_reward = {
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = ELS_state_procurement_system
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_seize_export_warehouses }
+		x = 22
+		y = 26
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = ELS_emergency_economic_administration
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = ELS_state_procurement_system }
+		x = 22
+		y = 27
+		cost = 10
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ELS_coffee_oligarchs_grip
+				add_idea = ELS_emergency_state_economy
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_reconstruction_commission
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_emergency_economic_administration }
+		x = 22
+		y = 28
+		cost = 10
+
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = ELS_reconstruction_program
+			random_owned_controlled_state = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_industrial_mobilization_drive
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_reconstruction_commission }
+		x = 22
+		y = 29
+		cost = 10
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_economic_miracle_focus
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_industrial_mobilization_drive }
+		x = 22
+		y = 30
+		cost = 10
+		available = { date > 1942.1.1 }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ELS_economic_miracle
+		}
+	}
+
+	# --- КОФЕЙНАЯ МОДЕРНИЗАЦИЯ (ЖЁСТКО ПРО ЭКСПОРТ) ---
+
+	focus = {
+		id = ELS_modern_agriculture_1
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = ELS_coffee_oligarchy }
+		x = 25
+		y = 22
+		cost = 5
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ELS_mechanized_fields_1
+		}
+	}
+
+	focus = {
+		id = ELS_coffee_export_monopoly
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_modern_agriculture_1 }
+		x = 25
+		y = 23
+		cost = 5
+		completion_reward = {
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ELS_coffee_processing_plants
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = ELS_coffee_export_monopoly }
+		x = 25
+		y = 24
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ELS_modern_agriculture_2
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_coffee_processing_plants }
+		x = 25
+		y = 25
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = ELS_agricultural_mechanization
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_modern_agriculture_2 }
+		x = 25
+		y = 27
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+			swap_ideas = {
+				remove_idea = ELS_mechanized_fields_1
+				add_idea = ELS_mechanized_fields
+			}
+		}
+	}
+
+	# =========================================================
+	# КОЛОННА E (x=49): ГОСБАНК -> ИНВЕСТФОНД
+	# =========================================================
+	focus = {
+		id = ELS_national_bank_reform
+		icon = GFX_goal_generic_political_reform
+		prerequisite = { focus = ELS_four_year_plan }
+		x = 42
+		y = 19
+		cost = 5
+		completion_reward = {
+			add_political_power = 25
+			add_ideas = ELS_national_bank_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_state_investment_fund
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_national_bank_reform }
+		x = 42
+		y = 27
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	# =========================================================
+	# СВЯЗКА 1: ВТОРАЯ ВОЛНА (МИНИМУМ УСЛОВИЙ)
+	# =========================================================
+	focus = {
+		id = ELS_second_wave_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = {
+			focus = ELS_industrial_giant
+		}
+		x = 37
+		y = 26
+		cost = 10
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	# СВЯЗКА 2: ЭКСПОРТНАЯ МОДЕРНИЗАЦИЯ
+	focus = {
+		id = ELS_export_industrialization
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_second_wave_industry }
+		x = 37
+		y = 27
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			314 = { add_extra_state_shared_building_slots = 1 }
+			swap_ideas = {
+				remove_idea = ELS_electrification_spirit
+				add_idea = ELS_electrification_spirit_2
+			}
+		}
+	}
+
+	# =========================================================
+	# ЭНЕРГЕТИКА (МИНИ-КОЛОННА ПОСЛЕ ЭЛЕКТРИФИКАЦИИ)
+	# =========================================================
+	focus = {
+		id = ELS_hydroelectric_project
+		icon = GFX_goal_generic_power_grid
+		prerequisite = { focus = ELS_electrification_push }
+		x = 39
+		y = 26
+		cost = 5
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = ELS_hydroelectric_spirit
+		}
+	}
+
+	focus = {
+		id = ELS_rural_integration_program
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = ELS_hydroelectric_project }
+		x = 39
+		y = 27
+		cost = 5
+		completion_reward = {
+			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_manpower = 15000
+		}
+	}
+
+	# =========================================================
+	# ФИНАЛ: РЕГИОНАЛЬНАЯ ЭКОНОМ. ГЕГЕМОНИЯ (ОДНА СВЯЗКА, ВСЁ ПОНЯТНО)
+	# =========================================================
+	focus = {
+		id = ELS_regional_economic_hegemony
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = {
+			focus = ELS_export_industrialization
+		}
+		prerequisite = {
+			focus = ELS_military_industrial_complex
+		}
+		prerequisite = {
+			focus = ELS_state_investment_fund
+		}
+		prerequisite = {
+			focus = ELS_rural_integration_program
+		}
+		prerequisite = {
+			focus = ELS_agricultural_mechanization
+		}
+		x = 37
+		y = 29
+		cost = 10
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.07
+			add_war_support = 0.07
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 }
+		}
+	}
+	
+	# =========================================================
+	# ELS AIR BRANCH - SHORT BUT INTERESTING
+	# =========================================================
+
+	focus = {
+		id = ELS_birth_of_military_aviation
+		icon = GFX_goal_generic_air_force
+		x = 80
+		y = 0
+		cost = 5
+
+		completion_reward = {
+			
+			add_tech_bonus = {
+				name = ELS_aircraft_import
+				bonus = 1.0
+				uses = 1
+				technology = Inter-war Small Airframe
+			}
+
+			add_political_power = 50
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_seek_american_air_credit
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = ELS_birth_of_military_aviation }
+		x = 79
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = ELS_us_air_debt
+				days = 540
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 1
+				category = radar_tech
+			}
+			USA = {
+				add_opinion_modifier = {
+					target = ELS
+					modifier = ELS_good_neighbor_opinion
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_seek_german_air_credit
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = ELS_birth_of_military_aviation }
+		x = 81
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = ELS_german_air_debt
+				days = 540
+			}
+			add_doctrine_cost_reduction = {
+				name = ELS_air_doctrine_push
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+			}
+			GER = {
+				add_opinion_modifier = {
+					target = ELS
+					modifier = ELS_good_neighbor_opinion
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_buy_american_trainers
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = ELS_seek_american_air_credit }
+		x = 79
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_0
+				amount = 24
+				producer = USA
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_buy_german_fighters
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = ELS_seek_german_air_credit }
+		x = 81
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_0
+				amount = 24
+				producer = GER
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = ELS_air_mechanics_school
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = {
+			focus = ELS_buy_american_trainers
+			focus = ELS_buy_german_fighters
+		}
+		x = 80
+		y = 3
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_yankee_radio_and_radar_sets
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = ELS_buy_american_trainers }
+		x = 78
+		y = 4
+		cost = 5
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 1
+				category = radar_tech
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = radar_station
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_german_maintenance_crews
+		icon = GFX_goal_generic_air_production
+		prerequisite = { focus = ELS_buy_german_fighters }
+		x = 82
+		y = 4
+		cost = 5
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = ELS_more_air_doctrine
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_assemble_foreign_airframes
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = ELS_air_mechanics_school }
+		x = 80
+		y = 4
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_first_salvadoran_fighter_squadron
+		icon = GFX_goal_generic_air_force
+		prerequisite = {
+			focus = ELS_yankee_radio_and_radar_sets
+			focus = ELS_german_maintenance_crews
+			focus = ELS_assemble_foreign_airframes
+		}
+		x = 80
+		y = 5
+		cost = 5
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_0
+				amount = 36
+				producer = USA
+			}
+			add_war_support = 0.05
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ELS_guardians_of_the_salvadoran_sky
+		icon = GFX_goal_generic_air_force
+		prerequisite = { focus = ELS_first_salvadoran_fighter_squadron }
+		x = 80
+		y = 6
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+			add_war_support = 0.03
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = radar_station
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	
+		# 1) Корень: включает дипломатию блоков
+	focus = {
+		id = ELS_alliance_doctrine
+		icon = GFX_goal_generic_alliance
+		x = 60
+		y = 1
+		cost = 5
+
+
+		# ✅ НАЖАТЬ МОЖНО ТОЛЬКО ЕСЛИ МЫ УЖЕ В АЛЬЯНСЕ И МЫ ЛИДЕР
+		available = {
+			is_in_faction = yes
+			is_faction_leader = yes
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	# 2) Приглашения в ширину (все зависят только от корня)
+
+	focus = {
+		id = ELS_invite_mexico
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_alliance_doctrine }
+		x = 56
+		y = 2
+		cost = 5
+		available = { has_country_flag = ELS_alliance_branch_enabled MEX = { exists = yes } }
+		completion_reward = { MEX = { country_event = { id = els.610 days = 1 } } }
+	}
+
+	focus = {
+		id = ELS_invite_colombia
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_alliance_doctrine }
+		x = 58
+		y = 2
+		cost = 5
+		available = { has_country_flag = ELS_alliance_branch_enabled COL = { exists = yes } }
+		completion_reward = { COL = { country_event = { id = els.611 days = 1 } } }
+	}
+
+	focus = {
+		id = ELS_invite_venezuela
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_alliance_doctrine }
+		x = 60
+		y = 2
+		cost = 5
+		available = { has_country_flag = ELS_alliance_branch_enabled VEN = { exists = yes } }
+		completion_reward = { VEN = { country_event = { id = els.612 days = 1 } } }
+	}
+
+	focus = {
+		id = ELS_invite_ecuador
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_alliance_doctrine }
+		x = 62
+		y = 2
+		cost = 5
+		available = { has_country_flag = ELS_alliance_branch_enabled ECU = { exists = yes } }
+		completion_reward = { ECU = { country_event = { id = els.613 days = 1 } } }
+	}
+
+	focus = {
+		id = ELS_invite_peru
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = ELS_alliance_doctrine }
+		x = 64
+		y = 2
+		cost = 5
+		available = { has_country_flag = ELS_alliance_branch_enabled PRU = { exists = yes } }
+		completion_reward = { PRU = { country_event = { id = els.614 days = 1 } } }
+	}
+}

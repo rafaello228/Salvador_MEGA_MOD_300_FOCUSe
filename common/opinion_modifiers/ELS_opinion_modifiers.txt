@@ -1,0 +1,58 @@
+opinion_modifiers = {
+	ELS_soviet_mission_opinion = {
+		value = 50
+	}
+	
+	ELS_canal_deal_positive = {
+		value = 30
+		months = 36 
+		decay = 1 
+	}
+	
+	ELS_canal_deal_refused  = {
+		value = -20
+		months = 36 
+		decay = 1
+	}
+
+	ELS_axis_contact_positive = {
+		value = 30
+		months = 36
+		decay = 1
+	}
+
+	ELS_axis_contact_refused = {
+		value = -20
+		months = 24
+		decay = 1
+	}
+		ELS_san_salvador_congress_opinion = {
+		value = 35
+		decay = 1
+	}
+
+	ELS_congress_declined_opinion = {
+		value = -15
+		decay = 1
+	}
+
+	ELS_liberal_support_opinion = {
+		value = 25
+		decay = 1
+	}
+
+	ELS_democratic_transition_opinion = {
+		value = 40
+		decay = 1
+	}
+
+	ELS_economic_dependency_opinion = {
+		value = 30
+	}
+	 ELS_axis_contact_refused = {
+		value = -30
+	}
+	ELS_axis_contact_positive = {
+		value = 50
+	}
+}

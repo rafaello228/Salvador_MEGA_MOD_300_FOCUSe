@@ -1,0 +1,146 @@
+add_namespace = els_news
+
+news_event = {
+	id = els_news.1
+	title = els_news.1.t
+	desc = els_news.1.d
+	picture = GFX_report_event_generic_political
+
+	trigger = {
+		original_tag = ELS
+		has_idea = ELS_emergency_state_economy
+		NOT = { has_country_flag = els_news_boynya }
+	}
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	immediate = {
+		set_country_flag = els_news_boynya
+	}
+
+	option = {
+		name = els_news.1.a
+	}
+}
+news_event = {
+	id = els_news.2
+	title = els_news.2.t
+	desc = els_news.2.d
+	picture = GFX_report_event_generic_factory
+
+	trigger = {
+		original_tag = ELS
+		has_idea = ELS_economic_miracle
+		date > 1943.1.1
+		NOT = { has_country_flag = els_news_boom }
+	}
+
+	mean_time_to_happen = {
+		days = 45
+	}
+
+	immediate = {
+		set_country_flag = els_news_boom
+	}
+
+	option = {
+		name = els_news.2.a
+	}
+}
+
+
+# ======================================================
+# САЛЬВАДОР ТРЕБУЕТ ТЕРРИТОРИЮ У БРИТАНИИ
+# ======================================================
+
+
+
+# ======================================================
+# БРИТАНИЯ СОГЛАСИЛАСЬ
+# ======================================================
+
+
+
+# ======================================================
+# БРИТАНИЯ ОТКАЗАЛА
+# ======================================================
+
+news_event = {
+	id = els_news.3
+	title = els_news.3.t
+	desc = els_news.3.d
+	picture = GFX_report_event_border_conflict
+	major = yes
+
+	is_triggered_only = yes
+}
+
+# ======================================================
+# САЛЬВАДОР ТРЕБУЕТ ЗЕМЛЮ У МЕКСИКИ
+# ======================================================
+
+news_event = {
+	id = els_news.4
+	title = els_news.4.t
+	desc = els_news.4.d
+	picture = GFX_report_event_generic_diplomatic
+	major = yes
+
+	is_triggered_only = yes
+}
+
+# ======================================================
+# МЕКСИКА СОГЛАСИЛАСЬ
+# ======================================================
+
+news_event = {
+	id = els_news.5
+	title = els_news.5.t
+	desc = els_news.5.d
+	picture = GFX_report_event_generic_protest
+	major = yes
+
+	is_triggered_only = yes
+}
+
+# ======================================================
+# МЕКСИКА ОТКАЗАЛА
+# ======================================================
+
+news_event = {
+	id = els_news.6
+	title = els_news.6.t
+	desc = els_news.6.d
+	picture = GFX_report_event_border_conflict
+	major = yes
+
+	is_triggered_only = yes
+}
+news_event = {
+	id = els_news.7
+	title = els_news.7.t
+	desc = els_news.7.d
+	picture = GFX_report_event_generic_diplomatic
+	major = yes
+	is_triggered_only = yes
+}
+
+news_event = {
+	id = els_news.8
+	title = els_news.8.t
+	desc = els_news.8.d
+	picture = GFX_report_event_generic_protest
+	major = yes
+	is_triggered_only = yes
+}
+
+news_event = {
+	id = els_news.9
+	title = els_news.9.t
+	desc = els_news.9.d
+	picture = GFX_report_event_border_conflict
+	major = yes
+	is_triggered_only = yes
+}

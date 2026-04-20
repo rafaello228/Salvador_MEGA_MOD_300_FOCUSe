@@ -1,0 +1,11 @@
+ELS_manpower_category = {
+	icon = generic_manpower
+
+	allowed = {
+		original_tag = ELS
+	}
+
+	visible = {
+		tag = ELS
+	}
+}

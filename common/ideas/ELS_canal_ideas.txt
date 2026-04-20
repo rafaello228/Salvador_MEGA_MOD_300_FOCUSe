@@ -1,0 +1,24 @@
+ideas = {
+	country = {
+		ELS_canal_dependency = {
+			picture = GFX_goal_generic_trade
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				political_power_gain = -0.10
+				trade_opinion_factor = -0.05
+			}
+		}
+
+		USA_canal_compensation = {
+			picture = GFX_goal_generic_navy_dockyard
+			allowed = { original_tag = USA }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				trade_opinion_factor = 0.10
+			}
+		}
+	}
+}

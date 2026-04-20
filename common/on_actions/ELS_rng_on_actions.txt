@@ -1,0 +1,52 @@
+on_daily = {
+	effect = {
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_crisis_cd
+				NOT = { has_country_flag = els_rng_crisis_cd_reset }
+			}
+			clr_country_flag = els_rng_crisis_cd
+		}
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_trade_cd
+				NOT = { has_country_flag = els_rng_trade_cd_reset }
+			}
+			clr_country_flag = els_rng_trade_cd
+		}
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_compromise_cd
+				NOT = { has_country_flag = els_rng_compromise_cd_reset }
+			}
+			clr_country_flag = els_rng_compromise_cd
+		}
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_invest_cd
+				NOT = { has_country_flag = els_rng_invest_cd_reset }
+			}
+			clr_country_flag = els_rng_invest_cd
+		}
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_rebuild_cd
+				NOT = { has_country_flag = els_rng_rebuild_cd_reset }
+			}
+			clr_country_flag = els_rng_rebuild_cd
+		}
+		if = {
+			limit = {
+				tag = ELS
+				has_country_flag = els_rng_boom_cd
+				NOT = { has_country_flag = els_rng_boom_cd_reset }
+			}
+			clr_country_flag = els_rng_boom_cd
+		}
+	}
+}

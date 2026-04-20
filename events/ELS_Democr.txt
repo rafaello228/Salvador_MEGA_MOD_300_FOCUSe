@@ -1,0 +1,1041 @@
+add_namespace = els_dem
+
+# =========================================================
+# ВЫБОРЫ
+# =========================================================
+
+country_event = {
+	id = els_dem.10
+	title = els_dem.10.t
+	desc = els_dem.10.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = ELS_elections_in_motion
+		clr_country_flag = ELS_campaign_reconciliation
+		clr_country_flag = ELS_campaign_reform
+		clr_country_flag = ELS_campaign_clean_government
+		clr_country_flag = ELS_election_monitors
+		clr_country_flag = ELS_local_brokers_used
+		clr_country_flag = ELS_democratic_election_won
+	}
+
+	option = {
+		name = els_dem.10.a
+	}
+}
+
+country_event = {
+	id = els_dem.12
+	title = els_dem.12.t
+	desc = els_dem.12.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		trigger = { has_country_flag = ELS_campaign_reconciliation }
+		name = els_dem.12.a
+
+		set_country_flag = ELS_democratic_election_won
+		set_country_flag = ELS_reconciliation_government
+
+		add_stability = 0.05
+		add_war_support = -0.01
+
+		if = {
+			limit = { has_country_flag = ELS_election_monitors }
+			add_stability = 0.03
+		}
+
+		if = {
+			limit = { has_country_flag = ELS_local_brokers_used }
+			add_stability = -0.01
+		}
+
+		clr_country_flag = ELS_elections_in_motion
+	}
+
+	option = {
+		trigger = { has_country_flag = ELS_campaign_reform }
+		name = els_dem.12.b
+
+		set_country_flag = ELS_democratic_election_won
+		set_country_flag = ELS_reformist_government
+
+		add_stability = 0.03
+		add_war_support = 0.01
+
+		if = {
+			limit = { has_country_flag = ELS_election_monitors }
+			add_stability = 0.02
+		}
+
+		if = {
+			limit = { has_country_flag = ELS_local_brokers_used }
+			add_stability = -0.02
+		}
+
+		clr_country_flag = ELS_elections_in_motion
+	}
+
+	option = {
+		trigger = { has_country_flag = ELS_campaign_clean_government }
+		name = els_dem.12.c
+
+		set_country_flag = ELS_democratic_election_won
+		set_country_flag = ELS_anticorruption_government
+		set_country_flag = ELS_democratic_audit_enabled
+
+		add_stability = 0.02
+
+		if = {
+			limit = { has_country_flag = ELS_election_monitors }
+			add_stability = 0.03
+		}
+
+		if = {
+			limit = { has_country_flag = ELS_local_brokers_used }
+			add_stability = -0.03
+		}
+
+		clr_country_flag = ELS_elections_in_motion
+	}
+}
+
+# =========================================================
+# АУДИТ ЭКСПОРТНЫХ ДОМОВ
+# =========================================================
+
+country_event = {
+	id = els_dem.30
+	title = els_dem.30.t
+	desc = els_dem.30.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.30.a
+		add_stability = -0.02
+
+		if = {
+			limit = { NOT = { has_idea = ELS_export_house_backlash } }
+			add_timed_idea = {
+				idea = ELS_export_house_backlash
+				days = 120
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.30.b
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = els_dem.31
+	title = els_dem.31.t
+	desc = els_dem.31.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.31.a
+		add_stability = -0.02
+
+		if = {
+			limit = { NOT = { has_idea = ELS_export_house_backlash } }
+			add_timed_idea = {
+				idea = ELS_export_house_backlash
+				days = 120
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.31.b
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = els_dem.32
+	title = els_dem.32.t
+	desc = els_dem.32.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.32.a
+		add_stability = -0.03
+
+		if = {
+			limit = { NOT = { has_idea = ELS_export_house_backlash } }
+			add_timed_idea = {
+				idea = ELS_export_house_backlash
+				days = 120
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.32.b
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = els_dem.40
+	title = els_dem.40.t
+	desc = els_dem.40.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.40.a
+
+		set_country_flag = ELS_export_houses_settled
+		add_stability = 0.04
+
+		if = {
+			limit = { has_idea = ELS_export_house_backlash }
+			remove_ideas = ELS_export_house_backlash
+		}
+
+		if = {
+			limit = { has_idea = ELS_coffee_oligarchs_spirit }
+			swap_ideas = {
+				remove_idea = ELS_coffee_oligarchs_spirit
+				add_idea = ELS_regulated_export_houses
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.40.b
+
+		set_country_flag = ELS_export_houses_settled
+		add_stability = -0.02
+
+		if = {
+			limit = { has_idea = ELS_export_house_backlash }
+			remove_ideas = ELS_export_house_backlash
+		}
+
+		if = {
+			limit = { has_idea = ELS_coffee_oligarchs_spirit }
+			swap_ideas = {
+				remove_idea = ELS_coffee_oligarchs_spirit
+				add_idea = ELS_regulated_export_houses
+			}
+		}
+
+		add_timed_idea = {
+			idea = ELS_post_audit_shock
+			days = 180
+		}
+	}
+}
+
+# =========================================================
+# КОНГРЕСС В САН-САЛЬВАДОРЕ
+# 100 GUA / 101 HON / 102 NIC / 103 COS
+# =========================================================
+
+country_event = {
+	id = els_dem.100
+	title = els_dem.100.t
+	desc = els_dem.100.d
+	picture = GFX_report_event_diplomatic_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.100.a
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_san_salvador_congress_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.100.b
+		ai_chance = { factor = 20 }
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_congress_declined_opinion
+		}
+	}
+}
+
+country_event = {
+	id = els_dem.101
+	title = els_dem.101.t
+	desc = els_dem.101.d
+	picture = GFX_report_event_diplomatic_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.101.a
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_san_salvador_congress_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.101.b
+		ai_chance = { factor = 20 }
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_congress_declined_opinion
+		}
+	}
+}
+
+country_event = {
+	id = els_dem.102
+	title = els_dem.102.t
+	desc = els_dem.102.d
+	picture = GFX_report_event_diplomatic_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.102.a
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_san_salvador_congress_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.102.b
+		ai_chance = { factor = 20 }
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_congress_declined_opinion
+		}
+	}
+}
+
+country_event = {
+	id = els_dem.103
+	title = els_dem.103.t
+	desc = els_dem.103.d
+	picture = GFX_report_event_diplomatic_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.103.a
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_san_salvador_congress_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.103.b
+		ai_chance = { factor = 20 }
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_congress_declined_opinion
+		}
+	}
+}
+
+# =========================================================
+# ПОДДЕРЖКА ЛИБЕРАЛЬНЫХ ПАРТИЙ
+# 110 GUA / 111 HON / 112 NIC / 113 COS
+# =========================================================
+
+country_event = {
+	id = els_dem.110
+	title = els_dem.110.t
+	desc = els_dem.110.d
+	picture = GFX_report_event_propaganda
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.110.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.05
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_liberal_support_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.110.b
+		ai_chance = { factor = 30 }
+
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_dem.111
+	title = els_dem.111.t
+	desc = els_dem.111.d
+	picture = GFX_report_event_propaganda
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.111.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.05
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_liberal_support_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.111.b
+		ai_chance = { factor = 30 }
+
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_dem.112
+	title = els_dem.112.t
+	desc = els_dem.112.d
+	picture = GFX_report_event_propaganda
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.112.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.05
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_liberal_support_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.112.b
+		ai_chance = { factor = 30 }
+
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = els_dem.113
+	title = els_dem.113.t
+	desc = els_dem.113.d
+	picture = GFX_report_event_propaganda
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.113.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.05
+		}
+
+		add_opinion_modifier = {
+			target = ELS
+			modifier = ELS_liberal_support_opinion
+		}
+
+		if = {
+			limit = {
+				has_government = democratic
+				ELS = { is_in_faction = yes }
+				NOT = { is_in_faction_with = ELS }
+			}
+			add_to_faction = ELS
+		}
+	}
+
+	option = {
+		name = els_dem.113.b
+		ai_chance = { factor = 30 }
+
+		add_stability = -0.02
+	}
+}
+
+# =========================================================
+# США: КРЕДИТЫ
+# =========================================================
+
+country_event = {
+	id = els_dem.200
+	title = els_dem.200.t
+	desc = els_dem.200.d
+	picture = GFX_report_event_usa_support
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.200.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.4
+				FROM = { has_government = democratic }
+			}
+		}
+
+		FROM = {
+			set_country_flag = ELS_us_credit_approved
+			add_timed_idea = {
+				idea = ELS_us_development_loans
+				days = 720
+			}
+			314 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.200.b
+		ai_chance = { factor = 30 }
+
+		FROM = {
+			set_country_flag = ELS_us_credit_denied
+			add_stability = -0.01
+		}
+	}
+}
+
+# =========================================================
+# США: ВОЕННАЯ МИССИЯ
+# =========================================================
+
+country_event = {
+	id = els_dem.210
+	title = els_dem.210.t
+	desc = els_dem.210.d
+	picture = GFX_report_event_military_talks
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.210.a
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 1.4
+				FROM = { has_government = democratic }
+			}
+		}
+
+		FROM = {
+			set_country_flag = ELS_us_military_mission_approved
+			add_timed_idea = {
+				idea = ELS_us_military_mission
+				days = 540
+			}
+			add_tech_bonus = {
+				name = ELS_us_advisory_doctrine
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = USA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = USA }
+		}
+	}
+
+	option = {
+		name = els_dem.210.b
+		ai_chance = { factor = 35 }
+
+		FROM = {
+			set_country_flag = ELS_us_military_mission_denied
+			add_stability = -0.01
+		}
+	}
+}
+
+# =========================================================
+# ЦВЕТНЫЕ РЕВОЛЮЦИИ
+# 300 GUA / 301 HON / 302 NIC / 303 COS
+# =========================================================
+
+country_event = {
+	id = els_dem.300
+	title = els_dem.300.t
+	desc = els_dem.300.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.300.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				democratic > 0.35
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.08
+		}
+		add_stability = -0.03
+
+		if = {
+			limit = {
+				democratic > 0.45
+				NOT = { has_government = democratic }
+			}
+			set_politics = { ruling_party = democratic }
+			add_opinion_modifier = {
+				target = ELS
+				modifier = ELS_democratic_transition_opinion
+			}
+
+			if = {
+				limit = {
+					ELS = { is_in_faction = yes }
+					NOT = { is_in_faction_with = ELS }
+				}
+				add_to_faction = ELS
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.300.b
+		ai_chance = { factor = 50 }
+
+		add_stability = -0.05
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = els_dem.301
+	title = els_dem.301.t
+	desc = els_dem.301.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.301.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				democratic > 0.35
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.08
+		}
+		add_stability = -0.03
+
+		if = {
+			limit = {
+				democratic > 0.45
+				NOT = { has_government = democratic }
+			}
+			set_politics = { ruling_party = democratic }
+			add_opinion_modifier = {
+				target = ELS
+				modifier = ELS_democratic_transition_opinion
+			}
+
+			if = {
+				limit = {
+					ELS = { is_in_faction = yes }
+					NOT = { is_in_faction_with = ELS }
+				}
+				add_to_faction = ELS
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.301.b
+		ai_chance = { factor = 50 }
+
+		add_stability = -0.05
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = els_dem.302
+	title = els_dem.302.t
+	desc = els_dem.302.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.302.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				democratic > 0.35
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.08
+		}
+		add_stability = -0.03
+
+		if = {
+			limit = {
+				democratic > 0.45
+				NOT = { has_government = democratic }
+			}
+			set_politics = { ruling_party = democratic }
+			add_opinion_modifier = {
+				target = ELS
+				modifier = ELS_democratic_transition_opinion
+			}
+
+			if = {
+				limit = {
+					ELS = { is_in_faction = yes }
+					NOT = { is_in_faction_with = ELS }
+				}
+				add_to_faction = ELS
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.302.b
+		ai_chance = { factor = 50 }
+
+		add_stability = -0.05
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = els_dem.303
+	title = els_dem.303.t
+	desc = els_dem.303.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.303.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				democratic > 0.35
+			}
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.08
+		}
+		add_stability = -0.03
+
+		if = {
+			limit = {
+				democratic > 0.45
+				NOT = { has_government = democratic }
+			}
+			set_politics = { ruling_party = democratic }
+			add_opinion_modifier = {
+				target = ELS
+				modifier = ELS_democratic_transition_opinion
+			}
+
+			if = {
+				limit = {
+					ELS = { is_in_faction = yes }
+					NOT = { is_in_faction_with = ELS }
+				}
+				add_to_faction = ELS
+			}
+		}
+	}
+
+	option = {
+		name = els_dem.303.b
+		ai_chance = { factor = 50 }
+
+		add_stability = -0.05
+		add_war_support = 0.03
+	}
+}
+
+# =========================================================
+# ЭКСПЕДИЦИОННЫЕ КОРПУСА
+# 400 GUA / 401 HON / 402 NIC / 403 COS
+# =========================================================
+
+country_event = {
+	id = els_dem.400
+	title = els_dem.400.t
+	desc = els_dem.400.d
+	picture = GFX_report_event_military_talks
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.400.a
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		FROM = {
+			add_manpower = 4000
+			add_army_experience = 5
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = GUA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = GUA }
+		}
+	}
+
+	option = {
+		name = els_dem.400.b
+		ai_chance = { factor = 25 }
+	}
+}
+
+country_event = {
+	id = els_dem.401
+	title = els_dem.401.t
+	desc = els_dem.401.d
+	picture = GFX_report_event_military_talks
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.401.a
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		FROM = {
+			add_manpower = 4000
+			add_army_experience = 5
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = HON }
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = HON }
+		}
+	}
+
+	option = {
+		name = els_dem.401.b
+		ai_chance = { factor = 25 }
+	}
+}
+
+country_event = {
+	id = els_dem.402
+	title = els_dem.402.t
+	desc = els_dem.402.d
+	picture = GFX_report_event_military_talks
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.402.a
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		FROM = {
+			add_manpower = 4000
+			add_army_experience = 5
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = NIC }
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = NIC }
+		}
+	}
+
+	option = {
+		name = els_dem.402.b
+		ai_chance = { factor = 25 }
+	}
+}
+
+country_event = {
+	id = els_dem.403
+	title = els_dem.403.t
+	desc = els_dem.403.d
+	picture = GFX_report_event_military_talks
+	is_triggered_only = yes
+
+	option = {
+		name = els_dem.403.a
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+		}
+
+		FROM = {
+			add_manpower = 4000
+			add_army_experience = 5
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = COS }
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = COS }
+		}
+	}
+
+	option = {
+		name = els_dem.403.b
+		ai_chance = { factor = 25 }
+	}
+}

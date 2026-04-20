@@ -1,0 +1,331 @@
+add_namespace = els
+
+# Универсальный “успех/отказ” инфо-ивент для ELS
+country_event = {
+	id = els.605
+	title = els.605.t
+	desc = els.605.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+	option = { name = els.605.a }
+}
+
+country_event = {
+	id = els.606
+	title = els.606.t
+	desc = els.606.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+	option = { name = els.606.a }
+}
+
+# =========================================================
+# МЕКСИКА
+# =========================================================
+country_event = {
+	id = els.610
+	title = els.610.t
+	desc = els.610.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.610.a
+		ai_chance = {
+			base = 20
+
+			modifier = { factor = 0.60 ELS = { num_divisions < 8 } }
+			modifier = { factor = 0.85 ELS = { num_divisions > 7 } }
+			modifier = { factor = 1.15 ELS = { num_divisions > 11 } }
+			modifier = { factor = 1.35 ELS = { num_divisions > 17 } }
+			modifier = { factor = 1.60 ELS = { num_divisions > 23 } }
+			modifier = { factor = 1.90 ELS = { num_divisions > 31 } }
+
+			# сила принимающей страны
+			modifier = { factor = 1.35 num_divisions < 8 }
+			modifier = { factor = 1.15 num_divisions > 7 }
+			modifier = { factor = 0.90 num_divisions > 15 }
+			modifier = { factor = 0.75 num_divisions > 25 }
+			modifier = { factor = 0.60 num_divisions > 40 }
+
+			# отношения
+			modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+			modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+			modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+			modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+			# идеология
+			modifier = { factor = 1.25 has_government = fascism }
+			modifier = { factor = 1.10 has_government = neutrality }
+			modifier = { factor = 0.70 has_government = democratic }
+			modifier = { factor = 0.55 has_government = communism }
+
+			# прочее
+			modifier = { factor = 0.25 is_in_faction = yes }
+			modifier = { factor = 0.55 is_guaranteed_by = USA }
+			modifier = { factor = 1.25 has_war = yes }
+
+
+			# сила ELS (если ELS крупнее — охотнее вступают)
+			modifier = { factor = 1.35 ELS = { num_divisions > 18 } }
+			modifier = { factor = 1.20 ELS = { num_divisions > 12 } }
+
+			# если у Мексики уже есть фракция — меньше шанс
+			modifier = { factor = 0.25 is_in_faction = yes }
+
+			# гарант США — меньше шанс
+			modifier = { factor = 0.55 is_guaranteed_by = USA }
+
+			# если Мексика в войне — больше шанс искать блок
+			modifier = { factor = 1.25 has_war = yes }
+		}
+
+		ELS = {
+			# зовём Мексику к ELS (не наоборот)
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+
+		ELS = { country_event = { id = els.605 days = 1 } }
+	}
+
+	option = {
+		name = els.610.b
+		ai_chance = { base = 80 }
+		ELS = { country_event = { id = els.606 days = 1 } }
+	}
+}
+
+# =========================================================
+# Дальше 1-в-1: COL/VEN/ECU/PRU
+# Отличаются только id и TAG
+# =========================================================
+
+country_event = {
+	id = els.611
+	title = els.611.t
+	desc = els.611.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.611.a
+		ai_chance = {
+			base = 20
+				modifier = { factor = 0.60 ELS = { num_divisions < 8 } }
+				modifier = { factor = 0.85 ELS = { num_divisions > 7 } }
+				modifier = { factor = 1.15 ELS = { num_divisions > 11 } }
+				modifier = { factor = 1.35 ELS = { num_divisions > 17 } }
+				modifier = { factor = 1.60 ELS = { num_divisions > 23 } }
+				modifier = { factor = 1.90 ELS = { num_divisions > 31 } }
+
+				# сила принимающей страны
+				modifier = { factor = 1.35 num_divisions < 8 }
+				modifier = { factor = 1.15 num_divisions > 7 }
+				modifier = { factor = 0.90 num_divisions > 15 }
+				modifier = { factor = 0.75 num_divisions > 25 }
+				modifier = { factor = 0.60 num_divisions > 40 }
+
+				# отношения
+				modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+				modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+				modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+				modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+				# идеология
+				modifier = { factor = 1.25 has_government = fascism }
+				modifier = { factor = 1.10 has_government = neutrality }
+				modifier = { factor = 0.70 has_government = democratic }
+				modifier = { factor = 0.55 has_government = communism }
+
+				# прочее
+				modifier = { factor = 0.25 is_in_faction = yes }
+				modifier = { factor = 0.55 is_guaranteed_by = USA }
+				modifier = { factor = 1.25 has_war = yes }
+
+		}
+
+		ELS = {
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+
+		ELS = { country_event = { id = els.605 days = 1 } }
+	}
+
+	option = {
+		name = els.611.b
+		ai_chance = { base = 80 }
+		ELS = { country_event = { id = els.606 days = 1 } }
+	}
+}
+
+country_event = {
+	id = els.612
+	title = els.612.t
+	desc = els.612.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.612.a
+		ai_chance = {
+			base = 20
+				modifier = { factor = 0.60 ELS = { num_divisions < 8 } }
+				modifier = { factor = 0.85 ELS = { num_divisions > 7 } }
+				modifier = { factor = 1.15 ELS = { num_divisions > 11 } }
+				modifier = { factor = 1.35 ELS = { num_divisions > 17 } }
+				modifier = { factor = 1.60 ELS = { num_divisions > 23 } }
+				modifier = { factor = 1.90 ELS = { num_divisions > 31 } }
+
+				# сила принимающей страны
+				modifier = { factor = 1.35 num_divisions < 8 }
+				modifier = { factor = 1.15 num_divisions > 7 }
+				modifier = { factor = 0.90 num_divisions > 15 }
+				modifier = { factor = 0.75 num_divisions > 25 }
+				modifier = { factor = 0.60 num_divisions > 40 }
+
+				# отношения
+				modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+				modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+				modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+				modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+				# идеология
+				modifier = { factor = 1.25 has_government = fascism }
+				modifier = { factor = 1.10 has_government = neutrality }
+				modifier = { factor = 0.70 has_government = democratic }
+				modifier = { factor = 0.55 has_government = communism }
+
+				# прочее
+				modifier = { factor = 0.25 is_in_faction = yes }
+				modifier = { factor = 0.55 is_guaranteed_by = USA }
+				modifier = { factor = 1.25 has_war = yes }
+
+		}
+
+		ELS = {
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+
+		ELS = { country_event = { id = els.605 days = 1 } }
+	}
+
+	option = {
+		name = els.612.b
+		ai_chance = { base = 80 }
+		ELS = { country_event = { id = els.606 days = 1 } }
+	}
+}
+country_event = {
+	id = els.613
+	title = "Приглашение в латиноамериканский блок"
+	desc  = "Сальвадор предлагает вступить в их новый региональный блок."
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.613.a
+		ai_chance = {
+			base = 20
+				modifier = { factor = 0.60 ELS = { num_divisions < 8 } }
+				modifier = { factor = 0.85 ELS = { num_divisions > 7 } }
+				modifier = { factor = 1.15 ELS = { num_divisions > 11 } }
+				modifier = { factor = 1.35 ELS = { num_divisions > 17 } }
+				modifier = { factor = 1.60 ELS = { num_divisions > 23 } }
+				modifier = { factor = 1.90 ELS = { num_divisions > 31 } }
+
+				# сила принимающей страны
+				modifier = { factor = 1.35 num_divisions < 8 }
+				modifier = { factor = 1.15 num_divisions > 7 }
+				modifier = { factor = 0.90 num_divisions > 15 }
+				modifier = { factor = 0.75 num_divisions > 25 }
+				modifier = { factor = 0.60 num_divisions > 40 }
+
+				# отношения
+				modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+				modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+				modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+				modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+				# идеология
+				modifier = { factor = 1.25 has_government = fascism }
+				modifier = { factor = 1.10 has_government = neutrality }
+				modifier = { factor = 0.70 has_government = democratic }
+				modifier = { factor = 0.55 has_government = communism }
+
+				# прочее
+				modifier = { factor = 0.25 is_in_faction = yes }
+				modifier = { factor = 0.55 is_guaranteed_by = USA }
+				modifier = { factor = 1.25 has_war = yes }
+
+		}
+
+		ELS = {
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+
+		ELS = { country_event = { id = els.605 days = 1 } }
+	}
+
+	option = {
+		name = els.613.b
+		ai_chance = { base = 80 }
+		ELS = { country_event = { id = els.606 days = 1 } }
+	}
+}
+
+country_event = {
+	id = els.614
+	title = els.614.t
+	desc = els.614.d
+	picture = GFX_report_event_generic_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = els.614.a
+		ai_chance = {
+			base = 20
+				modifier = { factor = 0.60 ELS = { num_divisions < 8 } }
+				modifier = { factor = 0.85 ELS = { num_divisions > 7 } }
+				modifier = { factor = 1.15 ELS = { num_divisions > 11 } }
+				modifier = { factor = 1.35 ELS = { num_divisions > 17 } }
+				modifier = { factor = 1.60 ELS = { num_divisions > 23 } }
+				modifier = { factor = 1.90 ELS = { num_divisions > 31 } }
+
+				# сила принимающей страны
+				modifier = { factor = 1.35 num_divisions < 8 }
+				modifier = { factor = 1.15 num_divisions > 7 }
+				modifier = { factor = 0.90 num_divisions > 15 }
+				modifier = { factor = 0.75 num_divisions > 25 }
+				modifier = { factor = 0.60 num_divisions > 40 }
+
+				# отношения
+				modifier = { factor = 2.0 ELS = { has_opinion > 75 } }
+				modifier = { factor = 1.5 ELS = { has_opinion > 50 } }
+				modifier = { factor = 0.8 ELS = { has_opinion < 0 } }
+				modifier = { factor = 0.4 ELS = { has_opinion < -50 } }
+
+				# идеология
+				modifier = { factor = 1.25 has_government = fascism }
+				modifier = { factor = 1.10 has_government = neutrality }
+				modifier = { factor = 0.70 has_government = democratic }
+				modifier = { factor = 0.55 has_government = communism }
+
+				# прочее
+				modifier = { factor = 0.25 is_in_faction = yes }
+				modifier = { factor = 0.55 is_guaranteed_by = USA }
+				modifier = { factor = 1.25 has_war = yes }
+		}
+
+		ELS = {
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+
+		ELS = { country_event = { id = els.605 days = 1 } }
+	}
+
+	option = {
+		name = els.614.b
+		ai_chance = { base = 80 }
+		ELS = { country_event = { id = els.606 days = 1 } }
+	}
+}

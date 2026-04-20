@@ -1,0 +1,480 @@
+ideas = {
+	country = {
+		
+		# --- ПОЛИТИЧЕСКИЕ ИДЕИ ---
+
+		# Железный кулак (Фашизм)
+		ELS_militarism_spirit = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = generic_militarism_focus
+			modifier = {
+				political_power_factor = 0.10
+				mobilization_speed = 0.05
+				army_org = 5.0
+			}
+		}
+
+		# Защита предков (Шаман)
+		ELS_shaman_protection = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = generic_local_self_management
+			modifier = {
+				army_infantry_defence_factor = 0.3
+				
+			}
+		}
+
+		# --- АРМЕЙСКИЕ ИДЕИ ---
+
+		# Генеральный штаб Сальвадора
+		ELS_general_staff_idea = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = generic_war_college
+			modifier = {
+				command_power_gain_mult = 0.05
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		# Скорость всадников SALOOO
+		ELS_salooo_speed = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = generic_cavalry_bonus
+			modifier = {
+				# Исправлено: cavalry_speed_factor -> cavalry_movement_factor
+				cavalry_movement_factor = 0.15
+				cavalry_attack_factor = 0.10
+				# Исправлено: общие модификаторы ландшафта в идеях пишутся через army_
+				army_movement_speed_factor = 0.10 
+			}
+		}
+
+		ELS_salooo_idea = {
+			picture = generic_cavalry_bonus
+			modifier = {
+				cavalry_attack_factor = 0.15
+				cavalry_defence_factor = 0.15
+			}
+		}
+
+		ELS_salooo_idea_2 = {
+			picture = generic_cavalry_bonus
+			modifier = {
+				cavalry_attack_factor = 0.30
+				cavalry_defence_factor = 0.25
+			}
+		}
+
+
+
+        # ==========================================
+        # ПОЛИЦЕЙСКОЕ ГОСУДАРСТВО
+        # ==========================================
+        ELS_security_state = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_generic_police_state
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = 0.05
+                political_power_gain = 0.05
+                drift_defence_factor = 0.1
+            }
+        }
+
+        # ==========================================
+        # ГОСУДАРСТВО ВОЕННЫХ
+        # ==========================================
+        ELS_military_state_spirit = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_generic_militarism
+            removal_cost = -1
+
+            modifier = {
+                army_attack_factor = 0.05
+                army_defence_factor = 0.05
+                conscription_factor = 0.10
+                army_xp_gain_factor = 0.10
+            }
+        }
+
+        # ==========================================
+        # ДОКТРИНА МОЛНИИ
+        # ==========================================
+        ELS_lightning_spirit = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_blitzkrieg
+            removal_cost = -1
+
+            modifier = {
+                army_speed_factor = 0.10
+                planning_speed = 0.10
+                max_planning = 0.05
+            }
+        }
+
+        # ==========================================
+        # ВОЕННАЯ ЭКОНОМИКА
+        # ==========================================
+        ELS_war_industry = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_war_production
+            removal_cost = -1
+
+            modifier = {
+                military_factory_construction_speed = 0.15
+                production_factory_max_efficiency_factor = 0.05
+                consumer_goods_factor = -0.05
+            }
+        }
+
+        # ==========================================
+        # ОРИЕНТАЦИЯ НА ОСЬ
+        # ==========================================
+        ELS_axis_orientation = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_axis_diplomacy
+            removal_cost = -1
+
+            modifier = {
+                trade_opinion_factor = 0.20
+                justify_war_goal_time = -0.10
+                diplomatic_relation_acceptance = 10
+            }
+        }
+
+        # ==========================================
+        # ИМПЕРСКИЙ ДУХ (ПОСЛЕ ИВЕНТА)
+        # ==========================================
+        ELS_imperial_spirit = {
+            allowed = { original_tag = ELS }
+            picture = GFX_idea_nationalism
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = 0.10
+                war_support_factor = 0.10
+                political_power_gain = 0.05
+                army_attack_factor = 0.05
+            }
+        }
+		ELS_red_propaganda_spirit = {
+			picture = GFX_goal_generic_propaganda
+
+			allowed = {
+				original_tag = ELS
+			}
+
+			available = {
+				has_government = communism
+			}
+
+			visible = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			modifier = {
+
+				# Политическая машина
+				political_power_gain = 0.20
+
+				# Подрывная деятельность
+				subversive_activities_cost = -0.40
+				subversive_activities_upkeep = -0.25
+
+				# Глобальный рост коммунизма
+				global_daily_communism_support = 0.02
+
+				# Революционная мобилизация
+				war_support_factor = 0.10
+
+				# Легче удерживать захваченные земли
+				compliance_gain = 0.05
+				resistance_target = -0.05
+
+				# Цена революции
+				stability_factor = -0.05
+			}
+		}
+		# "Пятилетка за 4 года"
+		ELS_four_year_five_year_plan = {
+			picture = GFX_goal_generic_production
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				# строим быстрее, чуть больше выпуска
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				stability_factor = 0.02
+			}
+			 = 1460
+		}
+
+		# Трудовые бригады (ускоряют стройку)
+		ELS_labor_brigades_spirit = {
+			picture = GFX_goal_generic_construct_infrastructure
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				# общий буст стройки и инфраструктуры
+				industrial_capacity_factory = 0.08
+				industrial_capacity_dockyard = 0.08
+				production_factory_efficiency_gain_factor = 0.08
+				production_factory_max_efficiency_factor = 0.08
+				political_power_gain = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		# Совет по кофе и какао (экспорт/доход/организация)
+		ELS_coffee_cocoa_board_spirit = {
+			picture = GFX_goal_generic_trade
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		# Электрификация
+		ELS_electrification_spirit = {
+			picture = GFX_goal_generic_power_grid
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.06
+				stability_factor = 0.01
+			}
+		}
+		
+		ELS_electrification_spirit_2 = {
+			picture = GFX_goal_generic_power_grid
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.2
+				stability_factor = 0.01
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+
+		# Порт Акаджутла (логистика/морская индустрия)
+		ELS_port_acajutla_authority = {
+			picture = GFX_goal_generic_navy_dockyard
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				industrial_capacity_factory = 0.03
+				political_power_gain = 0.05
+			}
+		}
+		ELS_coffee_oligarchs_spirit = {
+			picture = GFX_goal_generic_trade
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.02
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		# БАЗА (выдаётся на Modern Agriculture)
+		ELS_mechanized_fields_1 = {
+			picture = GFX_goal_generic_production
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				# Кофейная модернизация (мягко)
+				production_factory_efficiency_gain_factor = 0.04
+				stability_factor = 0.02
+			}
+		}
+
+		# УЛУЧШЕННАЯ (выдаётся на Agricultural Mechanization)
+		ELS_mechanized_fields = {
+			picture = GFX_goal_generic_production
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.08
+				recruitable_population_factor = 0.03
+			}
+		}
+
+		ELS_national_bank_spirit = {
+			picture = GFX_goal_generic_political_reform
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		ELS_hydroelectric_spirit = {
+			picture = GFX_goal_generic_power_grid
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		ELS_red_agitation_lvl1 = {
+			picture = GFX_goal_generic_propaganda
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				# "в неделю" растим поддержку (дрейф)
+				communism_drift = 0.02
+				political_power_gain = 0.03
+				stability_factor = -0.01
+			}
+		}
+
+		ELS_red_agitation_lvl2 = {
+			picture = GFX_goal_generic_propaganda
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				communism_drift = 0.04
+				political_power_gain = 0.04
+				stability_factor = -0.015
+			}
+		}
+
+		ELS_red_agitation_lvl3 = {
+			picture = GFX_goal_generic_propaganda
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+			modifier = {
+				communism_drift = 0.06
+				political_power_gain = 0.05
+				stability_factor = -0.02
+			}
+		}
+
+		ELS_canal_dependency = {
+			picture = GFX_goal_generic_trade
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.1
+				political_power_gain = -0.1
+				trade_opinion_factor = -0.05
+			}
+		}
+
+		USA_canal_compensation = {
+			picture = GFX_goal_generic_navy_dockyard
+			allowed = { original_tag = USA }
+			removal_cost = -1
+
+			modifier = {
+				naval_base_construction_speed_factor = 0.1
+				industrial_capacity_dockyard = 0.1
+				trade_opinion_factor = 0.1
+				political_power_gain = 0.1
+				consumer_goods_factor = -0.1
+			}
+		}
+		ELS_volunteer_corps = {
+			allowed = { original_tag = ELS }
+			picture = generic_military_staff
+			
+			modifier = {
+				send_volunteer_size = 4                 # +4 дивизии к лимиту
+				send_volunteer_divisions_required = -1  # сильно снижает “надо X дивизий”
+				send_volunteers_tension = -1          # убирает WT-требование
+			}
+		}
+		ELS_infantry_attack_bonus = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_attack_factor = 0.1
+			}
+		}
+		ELS_infantry_attack_bonus_1 = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_attack_factor = 0.2
+			}
+		}
+		ELS_infantry_attack_bonus_2 = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_attack_factor = 0.3
+			}
+		}
+		ELS_infantry_attack_bonus_3 = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_attack_factor = 0.4
+			}
+		}
+		ELS_infantry_defence_bonus_1 = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_defence_factor = 0.25
+			}
+		}
+		ELS_infantry_defence_bonus_2 = {
+			picture = GFX_idea_generic_army
+			allowed = { original_tag = ELS }
+
+			modifier = {
+				army_defence_factor = 0.40
+			}
+		}
+		ELS_us_air_debt = {
+			picture = generic_consumer_goods
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		ELS_german_air_debt = {
+			picture = generic_production
+			allowed = { original_tag = ELS }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.04
+				stability_factor = -0.02
+			}
+		}
+	}
+}
